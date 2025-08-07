@@ -1,0 +1,38 @@
+.btn-clear {
+    border: 20px;
+    width: 20%;
+    background-color: rgb(235, 56, 59);
+    border-color: black;
+}
+
+.btn-clear:hover {
+    width: 25%;
+    border: 1px solid black;
+    background-color: #ef8787;
+}
+
+.btn-update {
+    border: 20px;
+    width: 20%;
+    background-color: rgb(250, 241, 79);
+    border-color: black;
+}
+
+.btn-update:hover {
+    width: 25%;
+    border: 1px solid black;
+    background-color: #efe5af;
+}
+
+.btn-add {
+    border: 20px;
+    width: 20%;
+    background-color: rgb(195, 56, 241);
+    border-color: black;
+}
+
+.btn-add:hover {
+    width: 25%;
+    border: 1px solid black;
+    background-color: #f69ff2;;
+}

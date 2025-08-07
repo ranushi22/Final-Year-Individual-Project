@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head th:replace=" ~{component :: headerFragment}">
+
+</head>
+
+<head>
+    <!-- link employee js file -->
+    <script src="resources/controllerjs/privilege.js"></script>
+</head>
+
+
+<body>
+
+<!-- top nav bar -->
+<nav th:replace="~{component :: navbarFragment}"></nav>
+
+
+<div class="container-fluid mt-1">
+
+    <div class="row p-3">
+        <div class="col-12 text-center title-div">
+            <h2 class="h2">
+                <i class="fa-solid fa-user-check"></i>
+                Privilege Management
+            </h2>
+        </div>
+    </div>
+    <!--Title area end-->
+
+    <div class="row mt-2">
+        <div class="col-1"></div>
+        <div class="col-8">
+            <button class="btn btn-info" onclick="printPrivilegeFullTable()">Print Privilege Table</button>
+        </div>
+
+        <div class="col-3">
+            <button class="btn btn-warning" data-bs-target="#modalPrivilegeAddForm" data-bs-toggle="modal"
+                    type="button"> Add New Privilege
+            </button>
+        </div>
+    </div>
+
+    <div class="row mt-2">
+
+        <!--Table area start-->
+        <div class="col-12">
+            <div class="row mt-2">
+                <div class="col-1"></div>
+                <div class="col-10 ">
+                    <div class="card table-area p-2">
+
+                        <table class="table table-warning table-hover" id="tablePrivilege">
+                            <thead class="table-secondary">
+                            <tr>
+                                <th>#</th> <!-- # , Index , No -->
+                                <th>Role</th>
+                                <th>Module</th>
+                                <th>Select</th>
+                                <th>Insert</th>
+                                <th>Update</th>
+                                <th>Delete</th>
+                                <th>Modify</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+
+
+                            </tbody>
+                        </table>
+
+                    </div>
+
+                </div>
+                <div class="col-1"></div>
+            </div>
+        </div>
+
+        <!--Table area end-->
+    </div>
+
+    <!-- Privilege add modal -->
+    <div class="modal" data-bs-backdrop="static" data-bs-keyboard="false" id="modalPrivilegeAddForm">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Privilege</h2>
+                    <button class="btn btn-close" data-bs-dismiss="modal" onclick="refreshPrivilegeForm(); formPrivilege.reset();"
+                            type="button"></button>
+                </div>
+                <div class="modal-body">
+
+                    <!-- Form area start-->
+                    <form id="formPrivilege" onsubmit="return false">
+                        <!--* required mark-->
+                        <div class="row">
+                            <div class="col-12 text-end">
+                                <span class="fw-bold"><span class="text-danger">*</span>Required</span>
+                            </div>
+                        </div>
+
+
+                        <!--Role-->
+                        <div class="row mt-1">
+                            <label class="col-3 col-form-label fw-bold" for="selectRole">
+                                Role : <span class="text-danger">*</span>
+                            </label>
+                            <div class="col-9">
+                                <select class="form-select" data-bs-placement="bottom" data-bs-title="Please Select Role"
+                                        data-bs-toggle="tooltip" id="selectRole" onchange="selectDFeildValidator(this, '' , 'privilege' , 'role_id');
+                                        generateModuleList()"
+                                        required>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!--Module-->
+                        <div class="row mt-1">
+                            <label class="col-3 col-form-label fw-bold" for="selectModule">
+                                Module : <span class="text-danger">*</span>
+                            </label>
+                            <div class="col-9">
+                                <select class="form-select" data-bs-placement="bottom" data-bs-title="Please Select Module"
+                                        data-bs-toggle="tooltip" id="selectModule" onchange="selectDFeildValidator(this, '' , 'privilege' , 'module_id');"
+                                        required>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Select -->
+                        <div class="row mt-2">
+                            <label class="col-3 col-form-label fw-bold" for="checkBoxSelect">
+                                Select : <span class="text-danger">*</span>
+                            </label>
+                            <div class="col-9">
+                                <input class="form-check-input" id="checkBoxSelect" onchange="checkBoxValidator(checkBoxSelect, '' , 'privilege' , 'sel',
+                                    true, false, labelCBSelect, 'Granted', 'Not-Granted' )" type="checkbox">
+                                <label class="form-check-label fw-bold" for="checkBoxSelect" id="labelCBSelect">
+                                    Not-Granted</label>
+                            </div>
+
+                        </div>
+
+                        <!-- Insert -->
+                        <div class="row mt-2">
+                            <label class="col-3 col-form-label fw-bold" for="checkBoxInsert">
+                                Insert : <span class="text-danger">*</span>
+                            </label>
+                            <div class="col-9">
+                                <input class="form-check-input" id="checkBoxInsert" onchange="checkBoxValidator(checkBoxInsert, '' , 'privilege' , 'inst',
+                                    true, false, labelCBInsert, 'Granted', 'Not-Granted' )" type="checkbox">
+                                <label class="form-check-label fw-bold" for="checkBoxInsert" id="labelCBInsert">
+                                    Not-Granted</label>
+                            </div>
+
+                        </div>
+
+                        <!-- Update -->
+                        <div class="row mt-2">
+                            <label class="col-3 col-form-label fw-bold" for="checkBoxUpdate">
+                                Update : <span class="text-danger">*</span>
+                            </label>
+                            <div class="col-9">
+                                <input class="form-check-input" id="checkBoxUpdate" onchange="checkBoxValidator(checkBoxUpdate, '' , 'privilege' , 'upd',
+                                    true, false, labelCBUpdate, 'Granted', 'Not-Granted' )" type="checkbox">
+                                <label class="form-check-label fw-bold" for="checkBoxUpdate" id="labelCBUpdate">
+                                    Not-Granted</label>
+                            </div>
+
+                        </div>
+
+                        <!-- Delete -->
+                        <div class="row mt-2">
+                            <label class="col-3 col-form-label fw-bold" for="checkBoxDelete">
+                                Delete : <span class="text-danger">*</span>
+                            </label>
+                            <div class="col-9">
+                                <input class="form-check-input" id="checkBoxDelete" onchange="checkBoxValidator(checkBoxDelete, '' , 'privilege' , 'del',
+                                    true, false, labelCBDelete, 'Granted', 'Not-Granted' )" type="checkbox">
+                                <label class="form-check-label fw-bold" for="checkBoxDelete" id="labelCBDelete">
+                                    Not-Granted</label>
+                            </div>
+
+                        </div>
+
+
+                        <!--Buttons-->
+                        <div class="row mt-2">
+                            <div class="col-4 text-start"></div>
+                            <div class="col-12 text-center">
+                                <button class="btn fw-bold btn-clear" type="reset">
+                                    <i class="fa-solid fa-recycle"></i>
+                                    Clear
+                                </button>
+                                <button class="btn ms-1 me-2 fw-bold btn-update" id="buttonUpdatePrivi"
+                                        onclick="buttonPrivilegeUpdate()" type="submit">
+                                    <i class="fa-solid fa-gears"></i>
+                                    Update
+                                </button>
+                                <button class="btn fw-bold btn-add" id="buttonAddPrivi"
+                                        onclick="buttonPrivilegeAdd()" type="submit">
+                                    <i class="fa-solid fa-square-plus"></i>
+                                    Add
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                    <!--Form area end-->
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!--print table-->
+<div class="modal" id="modalPrintPrivilege">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>View Privilege Details</h2>
+                <button class="btn btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <table class="table" id="printPrivilegeTable">
+                    <tr>
+                        <th>Role</th>
+                        <td id="tdRole"></td>
+                    </tr>
+                    <tr>
+                        <th>Module</th>
+                        <td id="tdModule"></td>
+                    </tr>
+                    <tr>
+                        <th>Select</th>
+                        <td id="tdSelect"></td>
+                    </tr>
+                    <tr>
+                        <th>Insert</th>
+                        <td id="tdInsert"></td>
+                    </tr>
+                    <tr>
+                        <th>Update</th>
+                        <td id="tdUpdate"></td>
+                    </tr>
+                    <tr>
+                        <th>Delete</th>
+                        <td id="tdDelete"></td>
+                    </tr>
+                </table>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-info" onclick="printPrivilegeTableButton()">Print</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+</body>
+
+</html>

@@ -1,0 +1,221 @@
+ <!doctype html>
+<html lang="en">
+<head th:replace=" ~{component :: headerFragment}"></head>
+<head>
+    <!-- link supplier js file-->
+    <script src="resources/controllerjs/supplierpayment.js"></script>
+</head>
+
+<body>
+
+<!-- top nav bar -->
+<nav th:replace="~{component :: navbarFragment}"></nav>
+
+<div class="container-fluid mt-1">
+
+    <!-- Title area start -->
+    <div class="row p-3">
+        <div class="col-12 text-center title-div">
+            <h2 class="h2">
+                <i class="fa-solid fa-money-check"></i>
+                Supplier Payment Management
+            </h2>
+        </div>
+    </div>
+
+    <!-- Title area end -->
+    <div class="row mt-2">
+        <div class="col-9"></div>
+
+        <div class="col-3">
+            <button class="btn btn-warning" data-bs-target="#modalSPaymentAddForm" data-bs-toggle="modal"
+                    type="button">Add New Supplier Payment
+            </button>
+        </div>
+    </div>
+
+    <div class="row mt-2">
+
+        <!-- Table area start -->
+        <div class="col-12">
+            <div class="row mt-2">
+                <div class="col-1"></div>
+                <div class="col-10">
+                    <div class="card table-area p-2">
+                        <table class="table table-warning" id="tableSPayment">
+                            <thead class="table-secondary">
+                            <tr>
+                                <th>#</th>
+                                <th>Code</th>
+                                <th>IRN - Supplier</th>
+                                <th>Total Amount</th>
+                                <th>Paid Amount</th>
+                                <th>Balance Amount</th>
+                                <th>Payment Status</th>
+                                <th>Modify</th>
+                            </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="col-1"></div>
+            </div>
+        </div>
+        <!-- Table area end -->
+    </div>
+
+    <!-- Supplier payment add modal -->
+    <div class="modal" data-bs-backdrop="static" data-bs-keyboard="false" id="modalSPaymentAddForm">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Supplier Payment</h2>
+                    <button class="btn btn-close" data-bs-dismiss="modal" onclick="refreshSPaymentForm(); formSPayment.reset();"
+                            type="button"></button>
+                </div>
+                <div class="modal-body">
+
+                    <!-- Form area start -->
+                    <form id="formSPayment" onsubmit="return false">
+                        <!-- * required mark -->
+                        <div class="row">
+                            <div class="col-12 text-end">
+                                <span class="fw-bold"><span class="text-danger">*</span>Required</span>
+                            </div>
+                        </div>
+
+                        <!-- IRN - Supplier Name -->
+                        <div class="row mt-1">
+                            <label class="col-3 col-form-label fw-bold" for="selectIRN">
+                                IRN - Supplier : <span class="text-danger">*</span>
+                            </label>
+                            <div class="col-9">
+                                <select class="form-select" id="selectIRN" onchange="selectDFeildValidator(this, '' , 'spayment' , 'ingredient_receive_note_id'); generateNetAmount()"
+                                        required>
+                                </select>
+                            </div>
+                        </div>
+
+<!--                        &lt;!&ndash; IRN code &ndash;&gt;-->
+<!--                        <div class="row mt-1">-->
+<!--                            <label class="col-3 col-form-label fw-bold" for="selectIRNCode">-->
+<!--                                IRN : <span class="text-danger">*</span>-->
+<!--                            </label>-->
+<!--                            <div class="col-9">-->
+<!--                                <select class="form-select" id="selectIRNCode" onchange="selectDFeildValidator(this, '' , 'spayment' , 'ingredient_receive_note_id')"-->
+<!--                                        required>-->
+<!--                                </select>-->
+<!--                            </div>-->
+<!--                        </div>-->
+
+                        <!-- Net Amount -->
+                        <div class="row mt-2">
+                            <label class="col-3 col-form-label fw-bold" for="textNetAmount">
+                                Net Amount : <span class="text-danger">*</span>
+                            </label>
+                            <div class="col-9">
+                                <input class="form-control" data-bs-title="Please Enter Net Amount" data-bs-toggle="tooltip"
+                                       id="textNetAmount"
+                                       onkeyup="textFeildValidator(textNetAmount,'^[1-9][0-9][0-7]{.}[0.9]{2}$' , 'spayment' , 'net_amount');" placeholder="Enter Net Amount" required
+                                       type="text">
+                            </div>
+                        </div>
+
+                        <!-- Paid Method -->
+                        <div class="row mt-1">
+                            <label class="col-3 col-form-label fw-bold" for="selectPaidMethod">
+                                Paid Method : <span class="text-danger">*</span>
+                            </label>
+                            <div class="col-9">
+                                <select class="form-select" id="selectPaidMethod" onchange="selectFeildValidator(selectPaidMethod, '' , 'spayment' , 'paid_method')"
+                                        required>
+                                    <option disabled selected value="">Select Paid Method</option>
+                                    <option value="Physical">Cash</option>
+                                    <option value="Online">Card</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Paid Amount -->
+                        <div class="row mt-1">
+                            <label class="col-3 col-form-label fw-bold" for="textPaidAmount">
+                                Paid Amount : <span class="text-danger">*</span>
+                            </label>
+                            <div class="col-9">
+                                <input class="form-control" id="textPaidAmount" onkeyup="textFeildValidator(textPaidAmount, '^[1-9][0-9]{0,3}$' , 'spayment' , 'paid_amount'); calculateBalanceAmount()" placeholder="Enter Paid Amount"
+                                       required
+                                       type="text">
+                            </div>
+                        </div>
+
+
+                        <!-- Balance Amount -->
+                        <div class="row mt-1">
+                            <label class="col-3 col-form-label fw-bold" for="textBalanceAmount">
+                                Balance Amount : <span class="text-danger">*</span>
+                            </label>
+                            <div class="col-9">
+                                <input class="form-control" id="textBalanceAmount" onkeyup="textFeildValidator(textBalanceAmount, '^[1-9][0-9]{0,3}$' , 'spayment' , 'balance_amount')" placeholder="Enter Balance Amount"
+                                       required
+                                       type="text">
+                            </div>
+                        </div>
+
+                        <!-- Supplier Payment Status -->
+                        <div class="row mt-1">
+                            <label class="col-3 col-form-label fw-bold" for="selectSPaymentStatus">
+                                Supplier Payment Status : <span class="text-danger">*</span>
+                            </label>
+                            <div class="col-9">
+                                <select class="form-select" id="selectSPaymentStatus"
+                                        onchange="selectDFeildValidator(selectSPaymentStatus, '' , 'spayment' , 'supplierpayment_status_id')">
+                                    <option disabled value="">Select Status</option>
+
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="row mt-1">
+                            <div class="col-4 text-start"></div>
+                            <div class="col-12 text-center">
+                                <button class="btn fw-bold btn-clear" type="reset">
+                                    <i class="fa-solid fa-recycle"></i>
+                                    Clear
+                                </button>
+                                <!--                                <button id="buttonUpdate" type="submit" class="btn ms-1 me-2 fw-bold btn-update"-->
+                                <!--                                        onclick="buttonSPaymentUpdate()">-->
+                                <!--                                    <i class="fa-solid fa-recycle"></i>-->
+                                <!--                                    Update-->
+                                <!--                                </button>-->
+                                <button class="btn fw-bold btn-add" id="buttonAdd" onclick="buttonSPaymentAdd()"
+                                        type="submit">
+                                    <i class="fa-solid fa-square-plus"></i>
+                                    Add
+                                </button>
+                            </div>
+                        </div>
+                </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+

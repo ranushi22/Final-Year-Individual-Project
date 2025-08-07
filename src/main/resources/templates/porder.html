@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head th:replace=" ~{component :: headerFragment}">
+
+</head>
+
+<head>
+    <!-- link employee js file -->
+    <script src="resources/controllerjs/porder.js"></script>
+</head>
+
+<body>
+
+<!-- top nav bar -->
+<nav th:replace="~{component :: navbarFragment}"></nav>
+
+<div class="container-fluid mt-1">
+
+    <div class="row p-3">
+        <div class="col-12 text-center title-div">
+            <h2 class="h2">
+                <i class="fa-solid fa-cart-shopping"></i>
+                Purchase Order Management
+            </h2>
+        </div>
+    </div>
+    <!--Title area end-->
+
+    <div class="row mt-2">
+        <div class="col-9"></div>
+
+        <div class="col-3">
+            <button class="btn btn-warning" data-bs-target="#modalPorderAddForm" data-bs-toggle="modal"
+                    type="button"> Add New Purchase Order
+            </button>
+        </div>
+    </div>
+
+    <div class="row mt-2">
+
+        <!--Table area start-->
+        <div class="col-12">
+            <div class="row mt-2">
+                <div class="col-1"></div>
+                <div class="col-10 ">
+                    <div class="card table-area p-2">
+
+                        <table class="table table-warning" id="tablePorder">
+                            <thead class="table-secondary">
+                            <tr>
+                                <th>#</th> <!-- # , Index , No -->
+                                <th>Code</th>
+                                <th>Supplier Name</th>
+                                <th>Ingredient Name</th>
+                                <th>Required date</th>
+                                <th>Total Amount</th>
+                                <th>Status</th>
+                                <th>Modify</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+
+
+                            </tbody>
+                        </table>
+
+                    </div>
+
+                </div>
+                <div class="col-1"></div>
+            </div>
+        </div>
+
+        <!--Table area end-->
+    </div>
+
+    <!-- ingredient add modal -->
+    <div class="modal" data-bs-backdrop="static" data-bs-keyboard="false" id="modalPorderAddForm">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Purchase Order</h2>
+                    <button class="btn btn-close" data-bs-dismiss="modal"
+                            onclick="refreshPurchaseOrderForm(); formPorder.reset();"
+                            type="button"></button>
+                </div>
+                <div class="modal-body">
+
+                    <!-- Form area start-->
+                    <form id="formPorder" onsubmit="return false">
+                        <!--* required mark-->
+                        <div class="row">
+                            <div class="col-12 text-end">
+                                <span class="fw-bold"><span class="text-danger">*</span>Required</span>
+                            </div>
+                        </div>
+
+                        <!-- Supplier name -->
+                        <div class="row mt-1">
+                            <div class="col-6">
+                                <label class="form-label fw-bold" for="selectSupplier">
+                                    Supplier : <span class="text-danger">*</span>
+                                </label>
+                                <select class="form-select" id="selectSupplier"
+                                        onchange="selectDFeildValidator(this, '' ,
+                                        'porder' , 'supplier_id' , 'oldporder');"
+                                        required>
+                                </select>
+                            </div>
+
+                            <!-- Required Date -->
+                            <div class="col-6">
+                                <label class="form-label fw-bold" for="dateRequiredate">
+                                    Required Date : <span class="text-danger">*</span>
+                                </label>
+                                <input class="form-control" id="dateRequiredate"
+                                       onchange="dateFeildValidator(this, '' , 'porder' , 'require_date' , 'oldporder');"
+                                       type="date">
+                            </div>
+                        </div>
+
+                        <div class="row mt-1" style="border: 1px solid black;">
+
+                            <!-- inner form -->
+                            <div class="col-6">
+
+                                <!-- Ingredient started-->
+                                <div class="row mt-1">
+                                    <label class="col-4 form-label fw-bold" for="selectIngredient">
+                                        Ingredient:
+                                        <span class="text-danger">*</span>
+                                    </label>
+
+                                    <div class="col-8">
+                                        <select class="form-select" id="selectIngredient" onchange="selectDFeildValidator(this, '', 'porderingredient',
+                                                                        'ingredient_id', 'oldporderingredient'); checkAvailability()"
+                                                required></select>
+                                    </div>
+                                </div>
+
+                                <!-- Ingredient started-->
+                                <!--                                <div class="row mt-1">-->
+                                <!--                                    <label class="col-4 form-label fw-bold">-->
+                                <!--                                        Ingredient:-->
+                                <!--                                        <span class="text-danger">*</span>-->
+                                <!--                                    </label>-->
+                                <!--                                    <div class="col-8">-->
+                                <!--                                        <input class="form-control"-->
+                                <!--                                               onkeyup="dataListValidator(textIngName, 'ingredients' , 'porderingredient',-->
+                                <!--                                               'ingredient_id', 'oldporderingredient' , 'code', 'name')"-->
+                                <!--                                               id="textIngName" list="dataListIng"-->
+                                <!--                                               placeholder="Select Ingredient"-->
+                                <!--                                               type="text" required>-->
+                                <!--                                        <datalist id="dataListIng">-->
+
+                                <!--                                        </datalist>-->
+                                <!--                                    </div>-->
+                                <!--                                </div>-->
+
+                                <!-- Unit Price -->
+                                <div class="row mt-1">
+                                    <label class="col-4 form-label fw-bold" for="textUnitPrice">
+                                        Unit Price(Rs.):
+                                        <span class="text-danger">*</span>
+                                    </label>
+
+                                    <div class="col-8">
+                                        <input class="form-control" id="textUnitPrice" onkeyup="textFeildValidator(this, '^[1-9][0-9][0-7]{.}[0.9]{2}$' ,
+                                        'porderingredient', 'unit_price', 'oldporderingredient'); calculateLinePrice()"
+                                               placeholder="Enter Unit Price" required
+                                               type="text">
+                                    </div>
+                                </div>
+
+                                <!-- Quantity -->
+                                <div class="row mt-1">
+                                    <label class="col-4 form-label fw-bold" for="textquantity">
+                                        Quantity:
+                                        <span class="text-danger">*</span>
+                                    </label>
+                                    <div class="col-8">
+                                        <input class="form-select" id="textquantity"
+                                               onkeyup="textFeildValidator(this, '^[1-9][0-9]{0,3}$' , 'porderingredient', 'quantity', 'oldporderingredient'); calculateLinePrice()"
+                                               placeholder="Quantity" required
+                                               type="text">
+                                    </div>
+                                </div>
+
+                                <!-- Line Price -->
+                                <div class="row mt-1">
+                                    <label class="col-4 form-label fw-bold" for="textLinePrice">
+                                        Line Price(Rs.):
+                                        <span class="text-danger">*</span>
+                                    </label>
+                                    <div class="col-8">
+                                        <input class="form-control" id="textLinePrice" onkeyup="textFeildValidator(this,'^[1-9][0-9][0-7]{.}[0.9]{2}$' ,
+                                        'porderingredient', 'line_price', 'oldporderingredient')"
+                                               placeholder="Enter Line Price" required
+                                               type="text">
+                                    </div>
+                                </div>
+
+                                <div class="row mt-2">
+                                    <div class="col-12">
+                                        <button class="btn fw-bold btn-clear" type="reset">
+                                            <!--                                            <i class="fa-solid fa-recycle"></i>-->
+                                            Clear
+                                        </button>
+                                        <!--                                        <button id="buttonInnerUpdate" style="pointer-events: all;"-->
+                                        <!--                                                type="button" class="btn ms-1 me-2 fw-bold btn-update"-->
+                                        <!--                                                onclick="buttonInnerIngUpdate()">-->
+                                        <!--&lt;!&ndash;                                            <i class="fa-solid fa-gears"></i>&ndash;&gt;-->
+                                        <!--                                            Update-->
+                                        <!--                                        </button>-->
+                                        <button class="btn fw-bold btn-add" id="buttonInnerSubmit"
+                                                onclick="buttonInnerIngAdd()" style="pointer-events: all;"
+                                                type="button">
+                                            <!--                                            <i class="fa-solid fa-square-plus"></i>-->
+                                            Add
+                                        </button>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <!-- inner Table -->
+                            <div class="col-6">
+
+                                <table id="tablePOrderIng">
+                                    <thead>
+                                    <tr>
+                                        <th>#</th> <!-- No, #, Index -->
+                                        <th>Ingredient Name</th>
+                                        <th>Unit Price</th>
+                                        <th>Quantity</th>
+                                        <th>Line Price</th>
+                                        <th>Modify</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Total Amount -->
+                        <div class="row m-1">
+                            <div class="col-6">
+                                <label class="form-label fw-bold" for="textTotalAmount">
+                                    Total Amount:
+                                    <span class="text-danger"></span>
+                                </label>
+                                <input class="form-control" id="textTotalAmount" onkeyup="textFeildValidator(this,'^[1-9][0-9]{0,7}[.][0-9]{2}$' ,
+                                        'porder', 'total_amount', 'oldporder');"
+                                       placeholder="Enter Total Amount" required
+                                       type="text">
+                            </div>
+
+                            <!-- Status -->
+                            <div class="col-6">
+                                <label class="form-label fw-bold" for="selectPOrderStatus">
+                                    Purchase Order Status:
+                                    <span class="text-danger"></span> </label>
+                                <select class="form-select" id="selectPOrderStatus"
+                                        onchange="selectDFeildValidator(selectPOrderStatus, '' , 'porder' , 'purchasestatus_id', 'oldporder')">
+                                    <option disabled value="">Select Status</option>
+                                </select>
+                            </div>
+
+                            <!--                            &lt;!&ndash; Note &ndash;&gt;-->
+                            <!--                            <div class="col-4">-->
+                            <!--                                <label class="form-label fw-bold" for="textNote">-->
+                            <!--                                    Note :-->
+                            <!--                                    <span class="text-danger"></span> </label>-->
+                            <!--                                <textarea class="form-control" id="textNote"-->
+                            <!--                                          onkeyup="textFeildValidator(textNote, '^.*$' , 'porder' , ' note' , 'oldporder')"-->
+                            <!--                                          placeholder="Enter Note Here"></textarea>-->
+                            <!--                            </div>-->
+                        </div>
+
+                        <!--Buttons-->
+                        <div class="row mt-1">
+                            <div class="col-4 text-start"></div>
+                            <div class="col-12 text-center">
+                                <button class="btn fw-bold btn-clear" type="reset">
+                                    <i class="fa-solid fa-recycle"></i>
+                                    Clear
+                                </button>
+                                <button class="btn ms-1 me-2 fw-bold btn-update" id="buttonUpdate"
+                                        onclick="buttonPOrderUpdate()"
+                                        style="pointer-events: all;"
+                                        type="submit">
+                                    <i class="fa-solid fa-gears"></i>
+                                    Update
+                                </button>
+                                <button class="btn fw-bold btn-add" id="buttonAdd" onclick="buttonPOrderAdd()"
+                                        style="pointer-events: all;"
+                                        type="submit">
+                                    <i class="fa-solid fa-square-plus"></i>
+                                    Add
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                    <!--Form area end-->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--print table-->
+<div class="modal" id="modalPrintPorder">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>View Purchase Order Details</h2>
+                <button class="btn btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <table class="table" id="printPorderTable">
+                    <tr>
+                        <th>Code</th>
+                        <td id="tdCode"></td>
+                    </tr>
+                    <tr>
+                        <th>Supplier</th>
+                        <td id="tdSupplier"></td>
+                    </tr>
+                    <tr>
+                        <th>Required Date</th>
+                        <td id="tdReqdate"></td>
+                    </tr>
+                    <tr>
+                        <th>Total Amount</th>
+                        <td id="tdTotal"></td>
+                    </tr>
+                    <tr>
+                        <th>Status</th>
+                        <th id="tdStatus"></th>
+                    </tr>
+                    <tr>
+                        <td colspan="2">
+                            <table class="table table-hover table-striped" id="tablePrintPorderIng">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Ingredient Name</th>
+                                        <th>Unit Price (Rs.)</th>
+                                        <th>Quantity</th>
+                                        <th>Line Price (Rs.)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tablePrintPorderIngBody">
+
+                                </tbody>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-info" onclick="printPorderTableButton()">Print</button>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+
+</html>

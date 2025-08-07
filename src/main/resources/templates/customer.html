@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head th:replace=" ~{component :: headerFragment}">
+
+</head>
+
+<head>
+    <!-- link employee js file -->
+    <script src="resources/controllerjs/customer.js"></script>
+</head>
+
+<body>
+
+<!-- top nav bar -->
+<nav th:replace="~{component :: navbarFragment}"></nav>
+
+<div class="container-fluid mt-1">
+
+    <!-- Title area start -->
+    <div class="row p-3">
+        <div class="col-12 text-center title-div">
+            <h2 class="h2">
+                <i class="fa-solid fa-user-group"></i>
+                Customer Management
+            </h2>
+        </div>
+    </div>
+    <!--Title area end-->
+    <div class="row mt-2">
+        <div class="col-9"></div>
+
+        <div class="col-3">
+            <button class="btn btn-warning" data-bs-target="#modalCustomerAddForm" data-bs-toggle="modal"
+                    type="button">Add New Customer
+            </button>
+        </div>
+    </div>
+
+    <div class="row mt-2">
+
+        <!-- Table area start -->
+        <div class="col-12">
+            <div class="row mt-2">
+                <div class="col-1"></div>
+                <div class="col-10">
+                    <div class="card table-area p-2">
+                        <table class="table table-warning" id="tableCustomer">
+                            <thead class="table-secondary">
+                            <tr>
+                                <th>#</th>
+                                <th>Code</th>
+                                <th>Name</th>
+                                <th>Mobile</th>
+                                <th>Email</th>
+                                <!--                                    <th>Status</th>-->
+                                <th>Modify</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="col-1"></div>
+            </div>
+        </div>
+        <!-- Table area end -->
+    </div>
+
+    <!-- Customer add modal -->
+    <div class="modal" data-bs-backdrop="static" data-bs-keyboard="false" id="modalCustomerAddForm">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Customer</h2>
+                    <button class="btn btn-close" data-bs-dismiss="modal" onclick="refreshCustomerForm(); formCustomer.reset();"
+                            type="button"></button>
+                </div>
+                <div class="modal-body">
+
+                    <!-- Form area start -->
+                    <form id="formCustomer" onsubmit="return false">
+                        <!-- * required mark -->
+                        <div class="row">
+                            <div class="col-12 text-end">
+                                <span class="fw-bold"><span class="text-danger">*</span>Required</span>
+                            </div>
+                        </div>
+
+                        <!-- Name -->
+                        <div class="row mt-1">
+                            <label class="col-3 col-form-label fw-bold" for="textName">
+                                Name : <span class="text-danger">*</span>
+                            </label>
+                            <div class="col-9">
+                                <input class="form-control" data-bs-title="Please Enter Valid Name" data-bs-toggle="tooltip"
+                                       id="textName" onkeyup="textFeildValidator(textName, '^([A-Z][a-z]{3,20}[\\s])+([A-Z][a-z]{3,20}){1}$' , 'customer' , 'name', 'oldcustomer')" placeholder="Enter Name"
+                                       required
+                                       type="text">
+                            </div>
+                        </div>
+
+                        <!-- Mobile -->
+                        <div class="row mt-1">
+                            <label class="col-3 col-form-label fw-bold" for="textMobile">
+                                Mobile No : <span class="text-danger">*</span>
+                            </label>
+                            <div class="col-9">
+                                <input class="form-control" id="textMobile" onkeyup="textFeildValidator(textMobile, '^[0][7][012345678][0-9]{7}$' , 'customer' , 'mobile', 'oldcustomer');" placeholder="Enter Mobile No"
+                                       required
+                                       type="text">
+                            </div>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="row mt-1">
+                            <label class="col-3 col-form-label fw-bold" for="textEmail">
+                                Email : <span class="text-danger">*</span>
+                            </label>
+                            <div class="col-9">
+                                <input class="form-control" id="textEmail" onkeyup="textFeildValidator(textEmail, '^[A-Za-z0-9,.]{6,20}[@][a-z]{3,10}[.][a-z]{2,3}$' , 'customer' , 'email', 'oldcustomer')"
+                                       placeholder="Enter Email Address" required
+                                       type="email">
+                            </div>
+                        </div>
+
+                        <!-- Address -->
+                        <div class="row mt-1">
+                            <label class="col-3 col-form-label fw-bold" for="textAddress">
+                                Address : <span class="text-danger">*</span>
+                            </label>
+                            <div class="col-9">
+                                <textarea class="form-control" id="textAddress" onkeyup="textFeildValidator(textAddress, '^.*$' , 'customer' , 'address', 'oldcustomer')"
+                                          placeholder="Enter Address Here"
+                                          required></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Note -->
+                        <!--                            <div class="row mt-1">-->
+                        <!--                                    <label for="textNote" class="col-3 col-form-label fw-bold">-->
+                        <!--                                        Note : <span class="text-danger">(optional)</span>-->
+                        <!--                                    </label>-->
+                        <!--                                <div class="col-9">-->
+                        <!--                                <textarea id="textNote" class="form-control"-->
+                        <!--                                          onkeyup="textFeildValidator(textNote, '^.*$' , 'customer' , 'note', 'oldcustomer')"-->
+                        <!--                                          placeholder="Enter Note Here"></textarea> </div>-->
+                        <!--                                </div>-->
+
+                        <!-- Customer Status -->
+                        <!--                            <div class="row mt-1">-->
+                        <!--                                <label for="selectCustomerStatus" class="col-3 col-form-label fw-bold">-->
+                        <!--                                    Customer Status : <span class="text-danger">*</span>-->
+                        <!--                                </label>-->
+                        <!--                                <div class="col-9">-->
+                        <!--                                    <select id="selectCustomerStatus" class="form-select"-->
+                        <!--                                            onchange="selectDFeildValidator(selectCustomerStatus, '' , 'customer' , 'customerstatus_id', 'oldcustomer')">-->
+                        <!--                                        <option value="" disabled>Select Status</option>-->
+                        <!--                                        <option value="registered" selected>Registered</option>-->
+                        <!--                                        <option value="unregistered">Unregistered</option>-->
+                        <!--                                    </select>-->
+                        <!--                                </div>-->
+                        <!--                            </div>-->
+
+
+                        <!-- Buttons -->
+                        <div class="row mt-1">
+                            <div class="col-4 text-start"></div>
+                            <div class="col-12 text-center">
+                                <button class="btn fw-bold btn-clear" type="reset">
+                                    <i class="fa-solid fa-recycle"></i>
+                                    Clear
+                                </button>
+                                <button class="btn ms-1 me-2 fw-bold btn-update" id="buttonUpdateCus"
+                                        onclick="buttonCustomerUpdate()" type="submit">
+                                    <i class="fa-solid fa-gears"></i>
+                                    Update
+                                </button>
+                                <button class="btn fw-bold btn-add" id="buttonAddCus"
+                                        onclick="buttonCustomerAdd()" type="submit">
+                                    <i class="fa-solid fa-square-plus"></i>
+                                    Add
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--print table-->
+<div class="modal" id="modalPrintCustomer">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>View Customer Details</h2>
+                <button class="btn btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <table class="table" id="printCustomerTable">
+                    <tr>
+                        <th>Code</th>
+                        <td id="tdCode"></td>
+                    </tr>
+                    <tr>
+                        <th>Name</th>
+                        <td id="tdName"></td>
+                    </tr>
+                    <tr>
+                        <th>Mobile</th>
+                        <td id="tdMobile"></td>
+                    </tr>
+                    <tr>
+                        <th>Email</th>
+                        <td id="tdEmail"></td>
+                    </tr>
+                    <!--                        <tr>-->
+                    <!--                            <th>Status</th>-->
+                    <!--                            <th id="tdStatus"></th>-->
+                    <!--                        </tr>-->
+                </table>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-info" onclick="printCustomerTableButton()">Print</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+
+</html>

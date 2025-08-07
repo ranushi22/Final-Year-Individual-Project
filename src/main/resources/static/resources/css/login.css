@@ -1,0 +1,23 @@
+.login {
+    min-height: 100vh;
+}
+
+.bg-image {
+    background-image: url(../images/HOC62.png);
+    background-size: cover;
+    background-position: center;
+}
+
+.login-heading {
+    font-weight: 1000;
+    font-size: xx-large;
+    font-style: italic;
+    color: rgb(6, 80, 240);
+}
+
+.btn-login {
+    font-size: 0.9rem;
+    letter-spacing: 0.05rem;
+    padding: 0.75rem 1rem;
+}
+  

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head th:replace=" ~{component :: headerFragment}">
+
+</head>
+
+<head>
+    <!-- link employee js file -->
+    <script src="resources/controllerjs/ingredient.js"></script>
+</head>
+
+<body>
+
+<!-- top nav bar -->
+<nav th:replace="~{component :: navbarFragment}"></nav>
+
+<div class="container-fluid mt-1">
+
+    <div class="row p-3">
+        <div class="col-12 text-center title-div">
+            <h2 class="h2">
+                <i class="fa-solid fa-cubes"></i>
+                Ingredient Management
+            </h2>
+        </div>
+    </div>
+    <!--Title area end-->
+
+    <div class="row mt-2">
+        <div class="col-9"></div>
+
+        <div class="col-3">
+            <button class="btn btn-warning" data-bs-target="#modalIngredientAddForm" data-bs-toggle="modal"
+                    type="button"> Add New Ingredient
+            </button>
+        </div>
+    </div>
+
+    <div class="row mt-2">
+
+        <!--Table area start-->
+        <div class="col-12">
+            <div class="row mt-2">
+                <div class="col-1"></div>
+                <div class="col-10 ">
+                    <div class="card table-area p-2">
+
+                        <table class="table table-warning" id="tableIngredient">
+                            <thead class="table-secondary">
+                            <tr>
+                                <th>#</th> <!-- # , Index , No -->
+                                <th>Code</th>
+                                <th>Ingredient Name</th>
+                                <th>Price</th>
+                                <th>Status</th>
+                                <th>Modify</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+
+
+                            </tbody>
+                        </table>
+
+                    </div>
+
+                </div>
+                <div class="col-1"></div>
+            </div>
+        </div>
+
+        <!--Table area end-->
+    </div>
+
+    <!-- ingredient add modal -->
+    <div class="modal" data-bs-backdrop="static" data-bs-keyboard="false" id="modalIngredientAddForm">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Ingredient</h2>
+                    <button class="btn btn-close" data-bs-dismiss="modal"
+                            onclick="ingredientFormRefresh(); formIngredient.reset();"
+                            type="button"></button>
+                </div>
+                <div class="modal-body">
+
+                    <!-- Form area start-->
+                    <form id="formIngredient" onsubmit="return false">
+                        <!--* required mark-->
+                        <div class="row">
+                            <div class="col-12 text-end">
+                                <span class="fw-bold"><span class="text-danger">*</span>Required</span>
+                            </div>
+                        </div>
+
+                        <!-- Category -->
+                        <div class="row mt-2">
+                            <label class="col-2 col-form-label fw-bold" for="selectIngrCategory">
+                                Category : <span class="text-danger">*</span>
+                            </label>
+                            <div class="col-10">
+                                <select class="form-select" id="selectIngrCategory"
+                                        onchange="selectDFeildValidator(selectIngrCategory, '' , 'ingredient' , 'ingr_category_id', 'oldingredient')">
+                                </select>
+                            </div>
+                        </div>
+                        <!-- unit Size, Unit Type -->
+                        <div class="row mt-2">
+                            <div class="col-6">
+                                <label class="form-label fw-bold" for="textUnitSize">
+                                    Unit size : <span class="text-danger">*</span>
+                                </label>
+                                <input class="form-control" data-bs-title="Please Enter Unit size"
+                                       data-bs-toggle="tooltip"
+                                       id="textUnitSize" onkeyup="
+                                        textFeildValidator(textUnitSize, '^(([1-9]{1}[0-9]{0,3})||([1-9]{1}[0-9]{0,3}[.][0-9]{1,3}))$' , 'ingredient' , 'size', 'oldingredient');"
+                                       placeholder="Enter Unit size" required type="text">
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label fw-bold" for="selectUnitType">
+                                    Unit type : <span class="text-danger">*</span>
+                                </label>
+                                <select class="form-select" id="selectUnitType"
+                                        onchange="selectDFeildValidator(selectUnitType, '' , 'ingredient' , 'unit_type_id', 'oldingredient');
+                                                    generateIngredientName()">
+                                </select>
+                            </div>
+                        </div>
+
+
+                        <!-- ingredient name -->
+                        <div class="row mt-2">
+                            <label class="col-2 col-form-label fw-bold" for="textName">
+                                Ingredient Name : <span class="text-danger">*</span>
+                            </label>
+                            <div class="col-10">
+                                <input class="form-control" data-bs-title="Please Enter Ingredient Name"
+                                       data-bs-toggle="tooltip"
+                                       id="textName"
+                                       onkeyup="textFeildValidator(this, '^([A-Z][a-z]{3,20}[\\s])+([A-Z0-9a-z]{3,20}){1}$' , 'ingredient' , 'name', 'oldingredient');"
+                                       placeholder="Enter Ingredient Name" required type="text">
+                            </div>
+                        </div>
+
+
+                        <!-- Unit Price / Status-->
+                        <div class="row mt-2">
+                            <div class="col-6">
+                                <label class="col-form-label fw-bold" for="textUnitPrice">
+                                    Unit Price : <span class="text-danger">*</span>
+                                </label>
+                                <div class="input-group">
+                                        <span class="input-group-text fw-bold">
+                                            Rs.
+                                        </span>
+                                    <input class="form-control" id="textUnitPrice"
+                                           onkeyup="textFeildValidator(textUnitPrice, '^(([1-9]{1}[0-9]{0,5})||([1-9]{1}[0-9]{0,3}[.][0-9]{1,2}))$' , 'ingredient' , 'unit_price', 'oldingredient');"
+                                           placeholder="Enter Unit Price" required
+                                           type="text">
+                                </div>
+                            </div>
+                            <!--                            <div class="col-6">-->
+                            <!--                                <div class="form-floating">-->
+                            <!--                                        <textarea class="form-control" id="textNote"-->
+                            <!--                                                  onkeyup="textFeildValidator(textNote, '^.*$' , 'ingredient' , ' note', 'oldingredient')"-->
+                            <!--                                                  placeholder="Enter Note Here"></textarea>-->
+                            <!--                                    <label class="form-label fw-bold" for="textNote">-->
+                            <!--                                        Note : <span class="text-danger">(optional)</span>-->
+                            <!--                                    </label>-->
+                            <!--                                </div>-->
+                            <!--                            </div>-->
+
+                            <!-- Rop / Roq / Ingredient Status-->
+                            <!--                        <div class="row mt-2">-->
+                            <!--                            <div class="col-4">-->
+                            <!--                                <label for="textRop" class="form-label fw-bold">-->
+                            <!--                                    ROP : <span class="text-danger"> </span>-->
+                            <!--                                </label>-->
+                            <!--                                <input type="text" placeholder="Enter Re order point" class="form-control"-->
+                            <!--                                       id="textRop"-->
+                            <!--                                       onkeyup="textFeildValidator(textRop, '^[0-9]{1,5}$' , 'ingredient' , 'rop');">-->
+                            <!--                            </div>-->
+                            <!--                            <div class="col-4">-->
+                            <!--                                <label for="textRoq" class="form-label fw-bold">-->
+                            <!--                                    ROQ : <span class="text-danger"> </span>-->
+                            <!--                                </label>-->
+                            <!--                                <input type="text" placeholder="Enter Re order qty" class="form-control"-->
+                            <!--                                       id="textRoq"-->
+                            <!--                                       onkeyup="textFeildValidator(textRoq, '^[0-9]{1,5}$' , 'ingredient' , 'roq');">-->
+                            <!--                            </div>-->
+                            <div class="col-6">
+                                <label class="form-label fw-bold" for="selectIngredientStatus">
+                                    Ingredient Status : <span class="text-danger">*</span>
+                                </label>
+                                <select class="form-select" id="selectIngredientStatus"
+                                        onchange="selectDFeildValidator(selectIngredientStatus, '' , 'ingredient' , 'ingredientstatus_id', 'oldingredient')">
+
+                                </select>
+                            </div>
+                        </div>
+
+
+                        <!--Buttons-->
+                        <div class="row mt-2">
+                            <div class="col-4 text-start"></div>
+                            <div class="col-12 text-center">
+                                <button class="btn fw-bold btn-clear" type="reset">
+                                    <i class="fa-solid fa-recycle"></i>
+                                    Clear
+                                </button>
+                                <button class="btn ms-1 me-2 fw-bold btn-update" id="buttonUpdate"
+                                        onclick="buttonIngredientUpdate()"
+                                        style="pointer-events: all;" type="submit">
+                                    <i class="fa-solid fa-gears"></i>
+                                    Update
+                                </button>
+                                <button class="btn fw-bold btn-add" id="buttonAdd" onclick="buttonIngredientAdd()"
+                                        style="pointer-events: all;" type="submit">
+                                    <i class="fa-solid fa-square-plus"></i>
+                                    Add
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                    <!--Form area end-->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+
+</html>

@@ -1,0 +1,134 @@
+body {
+    background-image: url(../images/collage3.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.title-div {
+    height: 60px;
+    padding: 10px;
+    background-color: rgba(245, 212, 3, 0.96);
+    color: #000000;
+    border-radius: 10px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.form-area {
+    background-color: rgb(232, 113, 26);
+    border-radius: 10px;
+}
+
+.table-area {
+    background-color: rgba(255, 255, 255, 0.85);
+    border-radius: 10px;
+    border-collapse: collapse;
+    width: 100%;
+    page-size: 80%;
+}
+
+.table-dash {
+    background-color: rgb(255, 255, 255);
+    border-radius: 10px;
+    border-collapse: collapse;
+    width: 100%;
+    page-size: 80%;
+}
+
+th, td {
+    padding: 8px;
+    text-align: left;
+    border-bottom: 1px solid #000000;
+}
+
+tr:hover {
+    background-color: rgb(255, 255, 255);
+}
+
+.status-working {
+    padding: 5px;
+    background-color: rgb(55, 243, 55);
+    border-radius: 10px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.status-resign {
+    padding: 5px;
+    background-color: rgb(238, 9, 9);
+    border-radius: 10px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.working-status,
+.completed-status,
+.available-status,
+.registered-status,
+.delivered-status,
+.received-status,
+.active-status,
+.delivered-status {
+    background-color: #29a429;
+    padding: 2px;
+    font-weight: bold;
+    text-align: center;
+    border-radius: 10px;
+}
+
+
+.resign-status,
+.not-completed-status,
+.pending-status,
+.not-available-status,
+.unregistered-status,
+.not-delivered-status,
+.received-status,
+.inactive-status {
+    background-color: orange;
+    padding: 2px;
+    font-weight: bold;
+    text-align: center;
+    border-radius: 10px;
+}
+
+.delete-status {
+    background-color: red;
+    padding: 2px;
+    font-weight: bold;
+    text-align: center;
+    border-radius: 10px;
+}
+
+.cancel-status {
+    background-color: slategrey;
+    padding: 2px;
+    font-weight: bold;
+    text-align: center;
+    border-radius: 10px;
+}
+
+.new-status,
+.requested-status{
+    background-color: #1584f3;
+    padding: 2px;
+    font-weight: bold;
+    text-align: center;
+    border-radius: 10px;
+}
+
+.confirm-status {
+    background-color: #0d27d7;
+    padding: 2px;
+    font-weight: bold;
+    text-align: center;
+    border-radius: 10px;
+}
+
+.prep-status {
+    background-color: #39e75f;
+    padding: 2px;
+    font-weight: bold;
+    text-align: center;
+    border-radius: 10px;
+}
+

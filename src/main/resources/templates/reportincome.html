@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head th:replace=" ~{component :: headerFragment}">
+
+</head>
+
+<head>
+
+
+    <script src="resources/chart/chart.min.js"></script>
+
+
+</head>
+
+<body>
+
+<!-- top nav bar -->
+<nav th:replace="~{component :: navbarFragment}"></nav>
+
+<div class="container-fluid mt-1">
+
+    <div class="row p-3">
+        <div class="col-12 text-center title-div">
+            <h2 class="h2">
+                <i class="fa-solid fa-user-tie"></i>
+                Income Report
+            </h2>
+        </div>
+    </div>
+    <!--Title area end-->
+
+    <div class="row mt-2">
+        <div class="col-2"></div>
+        <div class="col-8" style="background-color: white">
+            <div class="row">
+                <div class="col-3">
+                    <label class="fw-bolder" for="dateStartDate" style="color: black; background-color: white">Start
+                        Date</label>
+                    <input class="form-control" id="dateStartDate" type="date">
+                </div>
+                <div class="col-3">
+                    <label class="fw-bolder" for="dateEndDate" style="color: black; background-color: white">End
+                        Date</label>
+                    <input class="form-control" id="dateEndDate" type="date">
+                </div>
+                <div class="col-3">
+                    <label class="fw-bolder" for="selectType" style="color: black; background-color: white">Type</label>
+                    <select class="form-select" id="selectType">
+                        <option disabled selected value="">Select Type</option>
+                        <option value="Weekly">Weekly</option>
+                        <option value="Monthly">Monthly</option>
+                        <option value="Yearly">Yearly</option>
+                    </select>
+                </div>
+                <div class="col-3">
+                    <button class="btn btn-primary me-2" onclick="generateReport()" type="button">
+                        Generate
+                    </button>
+                    <button class="btn btn-primary" onclick="printChart()" type="button">
+                        Print
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="col-2"></div>
+
+    </div>
+
+    <div class="row mt-2">
+        <div class="col-1"></div>
+        <div class="col-5">
+            <div class="card table-area p-2">
+                <table class="table table-warning" id="tableReportIncome">
+                    <thead class="table-secondaryt">
+                    <tr>
+                        <th>#</th>
+                        <th>Type</th>
+                        <th>Amount</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="col-5" style="background-color: white">
+            <canvas id="myChart"></canvas>
+        </div>
+        <div class="col-1"></div>
+    </div>
+</div>
+
+<img id="viewChart" style="display: none; width: 150px; height: 100px;">
+
+<!-- link js file -->
+<script src="resources/controllerjs/reportincome.js"></script>
+
+</body>
+
+</html>

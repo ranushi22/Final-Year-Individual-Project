@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head th:replace=" ~{component :: headerFragment}">
+
+</head>
+
+<head>
+    <!-- link employee js file -->
+    <script src="resources/controllerjs/inventory.js"></script>
+</head>
+
+<body>
+
+<!-- top nav bar -->
+<nav th:replace="~{component :: navbarFragment}"></nav>
+
+<div class="container-fluid mt-1">
+
+    <!-- Title area start -->
+    <div class="row p-3">
+        <div class="col-12 text-center title-div">
+            <h2 class="h2">
+                <i class="fa-solid fa-user-group"></i>
+                Inventory Management
+            </h2>
+        </div>
+    </div>
+    <!--Title area end-->
+    <div class="row mt-2">
+        <div class="col-9"></div>
+    </div>
+
+    <div class="row mt-2">
+
+        <!-- Table area start -->
+        <div class="col-12">
+            <div class="row mt-2">
+                <div class="col-1"></div>
+                <div class="col-10">
+                    <div class="card table-area p-2">
+                        <table class="table table-warning" id="tableInventory">
+                            <thead class="table-secondary">
+                            <tr>
+                                <th>#</th>
+                                <th>Ingredient Name</th>
+                                <th>Available Quantity</th>
+                                <th>Total Quantity</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="col-1"></div>
+            </div>
+        </div>
+        <!-- Table area end -->
+    </div>
+</div>
+</body>
+
+</html>

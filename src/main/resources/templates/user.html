@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/html">
+
+<head th:replace=" ~{ component :: headerFragment}">
+
+</head>
+
+<head>
+    <!-- link user js file -->
+    <script src="resources/controllerjs/user.js"></script>
+</head>
+
+<body>
+
+<!-- top nav bar -->
+<nav th:replace="~{component :: navbarFragment}"></nav>
+
+
+<div class="container-fluid mt-1">
+
+    <!-- Title area start -->
+    <div class="row p-3">
+        <div class="col-12 text-center title-div">
+            <h2 class="h2">
+                <i class="fa-solid fa-user-tie"></i>
+                User Management
+            </h2>
+        </div>
+    </div>
+    <!-- Title area end -->
+
+    <div class="row mt-2">
+        <div class="col-1"></div>
+        <div class="col-8">
+            <button class="btn btn-info" onclick="printUserFullTable()">Print User Table</button>
+        </div>
+
+        <div class="col-3">
+            <button class="btn btn-warning" data-bs-target="#modalUserAddForm" data-bs-toggle="modal"
+                    type="button">
+                Add New User
+            </button>
+        </div>
+    </div>
+
+    <div class="row mt-2">
+
+        <!-- Table area start -->
+        <div class="col-12">
+            <div class="row mt-2">
+                <div class="col-1"></div>
+                <div class="col-10">
+                    <div class="card table-area p-2">
+                        <table class="table table-warning table-hover" id="tableUser">
+                            <thead class="table-secondary">
+                            <tr>
+                                <th>#</th> <!-- # , Index , No -->
+                                <th>Employee</th>
+                                <th>User Name</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Status</th>
+                                <th class="modify-button">Modify</th>
+                            </tr>
+
+                            </thead>
+                            <tbody>
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- table end -->
+
+    </div>
+
+    <!-- table area end -->
+
+    <!-- User add modal -->
+    <div class="modal" data-bs-backdrop="static" data-bs-keyboard="false" id="modalUserAddForm">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>User</h2>
+                    <button class="btn btn-close" data-bs-dismiss="modal" onclick="refreshUserForm(); userForm.reset();"
+                            type="button"></button>
+                </div>
+                <div class="modal-body">
+
+                    <!-- Start form area -->
+
+                    <form id="userForm" onsubmit="return false">
+
+                        <!-- Required mark -->
+                        <div class="row">
+                            <div class="col-12 text-end">
+                                <span class="fw-bold"><span class="text-danger">*</span>Required</span>
+                            </div>
+                        </div>
+
+                        <!-- Employee -->
+                        <div class="row mt-1">
+                            <label class="col-3 col-form-label fw-bold" for="selectEmployee">
+                                Employee : <span class="text-danger">*</span>
+                            </label>
+                            <div class="col-9">
+                                <select class="form-select" id="selectEmployee" onchange="selectDFeildValidator(this, '' , 'user' , 'employee_id', 'olduser');
+                                        generateUserEmail() ; generateStatusByEmployee()" required>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Username -->
+                        <div class="row mt-1">
+                            <label class="col-3 col-form-label fw-bold" for="textUserName">
+                                Username : <span class="text-danger">*</span>
+                            </label>
+                            <div class="col-9">
+                                <input class="form-control" id="textUserName" onkeyup="textFeildValidator(textUserName , '^[a-zA-Z0-9]{5,16}$' , 'user' , 'username', 'olduser')"
+                                       placeholder="Enter Username" required
+                                       type="text">
+                            </div>
+                        </div>
+
+                        <!-- Password -->
+                        <div class="row mt-1">
+                            <label class="col-3 col-form-label fw-bold" for="textPassword">
+                                Password : <span class="text-danger">*</span>
+                            </label>
+                            <div class="col-9">
+                                <input class="form-control" id="textPassword" onkeyup="textFeildValidator(textPassword , '^[a-zA-Z0-9]{5,16}$' , 'user' , 'password', 'olduser')"
+                                       placeholder="Enter Password" required
+                                       type="password">
+                            </div>
+                        </div>
+
+                        <!-- Re password -->
+                        <div class="row mt-1">
+                            <label class="col-3 col-form-label fw-bold" for="textRTPassword">
+                                Password Re-Type : <span class="text-danger">*</span>
+                            </label>
+                            <div class="col-9">
+                                <input class="form-control" id="textRTPassword" onkeyup="passwordRTValidator()"
+                                       placeholder="Enter Password Re-Type" required type="password">
+                            </div>
+                        </div>
+
+                        <!-- email -->
+                        <div class="row mt-1">
+                            <label class="col-3 col-form-label fw-bold" for="textEmail">
+                                Email : <span class="text-danger">*</span>
+                            </label>
+                            <div class="col-9">
+                                <input class="form-control" id="textEmail" onkeyup="textFeildValidator(this , '^[a-zA-Z0-9]{5,16}[@][a-z]{3,10}[.][a-z]{2,3}$' , 'user' , 'email', 'olduser')" placeholder="Enter Email"
+                                       required
+                                       type="email">
+                            </div>
+                        </div>
+
+                        <!-- roles -->
+                        <div class="row mt-1">
+                            <label class="col-3 col-form-label fw-bold" for="divRoles">
+                                Role : <span class="text-danger">*</span>
+                            </label>
+                            <div class="col-9">
+                                <div class="col-9" id="divRoles"></div>
+                            </div>
+                        </div>
+
+                        <!-- status -->
+                        <div class="row mt-1">
+                            <label class="col-3 col-form-label fw-bold" for="chkUserStatus">
+                                User Status : <span class="text-danger">*</span>
+                            </label>
+                            <div class="col-9">
+                                <div class="form-check form-check-inline">
+                                    <input checked class="form-check-input" id="chkUserStatus" onchange="checkBoxValidator(this , '' , 'user' , 'status', true, false , chkLblUserStatus , 'User Account is Active' ,'User Account is Not-Active', 'olduser')"
+                                           type="checkbox">
+                                    <label class="form-check-label fw-bold" for="chkUserStatus"
+                                           id="chkLblUserStatus">User
+                                        Account is Active</label>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <!-- note -->
+                        <div class="row mt-2">
+                            <label class="col-3 col-form-label fw-bold" for="textNote">
+                                Note :
+                            </label>
+                            <div class="col-9">
+                                    <textarea class="form-control" id="textNote" onkeyup="textFeildValidator(this , '^.*$' , 'user' , 'note', 'olduser')"
+                                              placeholder="Enter Note">
+                            </textarea>
+                            </div>
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="row mt-2">
+                            <div class="col-4 text-start"></div>
+                            <div class="col-12 text-center">
+                                <button class="btn fw-bold btn-clear" type="reset">
+                                    <i class="fa-solid fa-recycle"></i>
+                                    Clear
+                                </button>
+                                <button class="btn ms-1 me-2 fw-bold btn-update" id="buttonUpdateUser"
+                                        onclick="buttonUserUpdate()" type="submit">
+                                    <i class="fa-solid fa-gears"></i>
+                                    Update
+                                </button>
+                                <button class="btn fw-bold btn-add" id="buttonAddUser"
+                                        onclick="buttonUserAdd()" type="submit">
+                                    <i class="fa-solid fa-square-plus"></i>
+                                    Add
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <!-- End form area -->
+
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!--print table-->
+<div class="modal" id="modalPrintUser">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>View User Details</h2>
+                <button class="btn btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <table class="table" id="printUserTable">
+                    <tr>
+                        <th>Employee Name</th>
+                        <td id="tdEmpName"></td>
+                    </tr>
+                    <tr>
+                        <th>Username</th>
+                        <td id="tdUsername"></td>
+                    </tr>
+                    <th>Email</th>
+                    <td id="tdEmail"></td>
+                    </tr>
+                    <tr>
+                        <th>Roles</th>
+                        <td id="tdRoles"></td>
+                    </tr>
+                    <tr>
+                        <th>Status</th>
+                        <td id="tdStatus"></td>
+                    </tr>
+                </table>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-info" onclick="printUserTableButton()">Print</button>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+
+</html>

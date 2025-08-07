@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head th:replace=" ~{component :: headerFragment}">
+
+</head>
+<head>
+
+    <!-- link cake item js file -->
+    <script src="resources/controllerjs/ingredient_rn.js"></script>
+
+</head>
+<body>
+
+<!-- top nav bar -->
+<nav th:replace="~{component :: navbarFragment}"></nav>
+
+<div class="container-fluid mt-1">
+
+    <!-- Title area start -->
+    <div class="row p-3">
+        <div class="col-12 text-center title-div">
+            <h2 class="h2">
+                <i class="fa-solid fa-receipt"></i>
+                Ingredient Receive Note Management
+            </h2>
+        </div>
+    </div>
+    <!--Title area end-->
+    <div class="row mt-2">
+        <div class="col-9"></div>
+
+        <div class="col-3">
+            <button class="btn btn-warning" data-bs-target="#modalIngredientRNAddForm" data-bs-toggle="modal"
+                    type="button">Add New IRN
+            </button>
+        </div>
+    </div>
+
+    <div class="row mt-2">
+
+        <!-- Table area start -->
+        <div class="col-12">
+            <div class="row mt-2">
+                <div class="col-1"></div>
+                <div class="col-10">
+                    <div class="card table-area p-2">
+                        <table class="table table-warning" id="tableIngredientRN">
+                            <thead class="table-secondary">
+                            <tr>
+                                <th>#</th>
+                                <th>Code</th>
+                                <th>Supplier Name</th>
+                                <th>Supplier Bill No</th>
+                                <th>Purchase Order</th>
+                                <th>Receive Date</th>
+                                <th>Net Amount</th>
+                                <th>Status</th>
+                                <th>Modify</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="col-1"></div>
+            </div>
+        </div>
+        <!-- Table area end -->
+    </div>
+
+    <!--    Supplier add model -->
+    <div class="modal" data-bs-backdrop="static" data-bs-keyboard="false" id="modalSupplierAddForm">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Supplier</h2>
+                    <button class="btn btn-close" data-bs-dismiss="modal" onclick="refreshSupplierForm(); formSupplier.reset();"
+                            type="button"></button>
+                </div>
+                <div class="modal-body">
+
+                    <!-- Form area start -->
+                    <form id="formSupplier" onsubmit="return false">
+                        <!-- * required mark -->
+                        <div class="row">
+                            <div class="col-12 text-end">
+                                <span class="fw-bold"><span class="text-danger">*</span>Required</span>
+                            </div>
+                        </div>
+
+                        <!-- Name -->
+                        <div class="row mt-1">
+                            <label class="col-3 col-form-label fw-bold" for="textName">
+                                Name : <span class="text-danger">*</span>
+                            </label>
+                            <div class="col-9">
+                                <input class="form-control" data-bs-title="Please Enter Valid Name" data-bs-toggle="tooltip"
+                                       id="textName" onkeyup="textFeildValidator(textName, '^([A-Z][a-z]{3,20}[\\s])+([A-Z][a-z]{3,20}){1}$' , 'supplier' , 'name', 'oldsupplier')" placeholder="Enter Name"
+                                       required
+                                       type="text">
+                            </div>
+                        </div>
+
+                        <!-- Mobile -->
+                        <div class="row mt-1">
+                            <label class="col-3 col-form-label fw-bold" for="textMobile">
+                                Mobile No : <span class="text-danger">*</span>
+                            </label>
+                            <div class="col-9">
+                                <input Id="textMobile" class="form-control" onkeyup="textFeildValidator(textMobile, '^[0][7][012345678][0-9]{7}$' , 'supplier' , 'mobile', 'oldsupplier');" placeholder="Enter Mobile No"
+                                       required
+                                       type="text">
+                            </div>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="row mt-1">
+                            <label class="col-3 col-form-label fw-bold" for="textEmail">
+                                Email : <span class="text-danger">*</span>
+                            </label>
+                            <div class="col-9">
+                                <input class="form-control" id="textEmail" onkeyup="textFeildValidator(textEmail, '^[A-Za-z0-9]{6,20}[@][a-z]{3,10}[.][a-z]{2,3}$' , 'supplier' , 'email', 'oldsupplier')"
+                                       placeholder="Enter Email Address" required
+                                       type="email">
+                            </div>
+                        </div>
+
+                        <!-- Address -->
+                        <div class="row mt-1">
+                            <label class="col-3 col-form-label fw-bold" for="textAddress">
+                                Address : <span class="text-danger">*</span>
+                            </label>
+                            <div class="col-9">
+                            <textarea class="form-control" id="textAddress" onkeyup="textFeildValidator(textAddress, '^.*$' , 'supplier' , 'address', 'oldsupplier')"
+                                      placeholder="Enter Address Here"
+                                      required></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="row mt-1">
+                            <div class="col-4 text-start"></div>
+                            <div class="col-12 text-center">
+                                <button class="btn fw-bold btn-clear" type="reset">
+                                    <i class="fa-solid fa-recycle"></i>
+                                    Clear
+                                </button>
+                                <button class="btn fw-bold btn-add" id="btnAdd" onclick="buttonSubmitSupplier()"
+                                        type="submit">
+                                    <i class="fa-solid fa-square-plus"></i>
+                                    Add
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Ingredient Receive Note add modal -->
+    <div class="modal" data-bs-backdrop="static" data-bs-keyboard="false" id="modalIngredientRNAddForm">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Ingredient Receive Note</h2>
+                    <button class="btn btn-close" data-bs-dismiss="modal" onclick="refreshIngredientRNForm(); formIngredientRN.reset();"
+                            type="button"></button>
+                </div>
+                <div class="modal-body">
+
+                    <!-- Form area start -->
+                    <div class="row">
+                        <div class="col-6">
+                            <form id="formIngredientRN" onsubmit="return false">
+                                <!-- * required mark -->
+                                <div class="row">
+                                    <div class="col-12 text-end">
+                                        <span class="fw-bold"><span class="text-danger">*</span>Required</span>
+                                    </div>
+                                </div>
+
+                                <!-- Supplier Name -->
+                                <div class="row mt-1">
+                                    <label class="col-3 col-form-label fw-bold" for="selectSupplier">
+                                        Supplier : <span class="text-danger">*</span>
+                                    </label>
+                                    <div class="col-9">
+                                        <select class="form-select" id="selectSupplier" onchange="selectDFeildValidator(this, '' , 'ingredientrn' , 'supplier_id');
+                                        getPorderCode()"
+                                                required>
+                                        </select>
+                                        <span>
+<!--                                            <a aria-controls="" aria-expanded="false"-->
+                                            <!--                                                 class="btn btn-primary" data-bs-toggle="" modal="/supplier"-->
+                                            <!--                                                 role="button">-->
+                                            <button class="btn btn-primary" data-bs-target="#modalSupplierAddForm" data-bs-toggle="modal"
+                                                    type="button"><i class="fa-solid fa-plus"></i></button>
+
+                                    </span>
+                                    </div>
+
+                                </div>
+
+                                <!-- Supplier Bill No -->
+                                <div class="row mt-2">
+                                    <label class="col-3 col-form-label fw-bold" for="textsupplierbillno">
+                                        Supplier Bill No :
+                                    </label>
+                                    <div class="col-9">
+                                        <input class="form-control" data-bs-title="Please Enter Supplier Bill No" data-bs-toggle="tooltip"
+                                               id="textsupplierbillno" onkeyup="textFeildValidator(textsupplierbillno, '^(.*)$' , 'ingredientrn' , 'supplier_bill_no')"
+                                               placeholder="Enter Supplier Bill No"
+                                               type="text">
+                                    </div>
+                                </div>
+
+                                <!-- Porder code -->
+                                <div class="row mt-1">
+                                    <label class="col-3 col-form-label fw-bold" for="selectPorderCode">
+                                        Purchase order :
+                                    </label>
+                                    <div class="col-9">
+                                        <select class="form-select" id="selectPorderCode" onchange="selectDFeildValidator(this, '' , 'ingredientrn' , 'purchase_order_id' );
+                                        generateTotalAmount(); generateIngredientList()"
+                                                required>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <!-- Receive Date -->
+                                <div class="row mt-2">
+                                    <label class="col-3 col-form-label fw-bold" for="dateRequiredate">
+                                        Receive Date : <span class="text-danger">*</span>
+                                    </label>
+                                    <div class="col-9">
+                                        <input class="form-control" id="dateRequiredate" onchange="dateFeildValidator(dateRequiredate, '' , 'ingredientrn' , 'receive_date');"
+                                               type="date">
+                                    </div>
+                                </div>
+
+                                <!-- Total Amount -->
+                                <div class="row mt-2">
+                                    <label class="col-3 col-form-label fw-bold" for="textTotalAmount">
+                                        Total Amount : <span class="text-danger">*</span>
+                                    </label>
+                                    <div class="col-9">
+                                        <input class="form-control" data-bs-title="Please Enter Total Amount" data-bs-toggle="tooltip"
+                                               id="textTotalAmount"
+                                               onkeyup="textFeildValidator(textTotalAmount,'^[1-9][0-9][0-7]{.}[0.9]{2}$' , 'ingredientrn' , 'total_amount');" placeholder="Enter Total Amount"
+                                               required
+                                               type="text">
+                                    </div>
+                                </div>
+
+                                <!-- Discount -->
+                                <div class="row mt-2">
+                                    <label class="col-3 col-form-label fw-bold" for="textDiscount">
+                                        Discount :
+                                    </label>
+                                    <div class="col-9">
+                                        <input class="form-control" data-bs-title="Please Enter Discount" data-bs-toggle="tooltip"
+                                               id="textDiscount"
+                                               onkeyup="textFeildValidator(textDiscount,'^[0-9][0-9]{0,3}$' , 'ingredientrn' , 'discount', 'oldingredientrn'); calculateNetAmount();" placeholder="Enter Discount"
+                                               type="text">
+                                    </div>
+                                </div>
+
+                                <!-- Net Amount -->
+                                <div class="row mt-2">
+                                    <label class="col-3 col-form-label fw-bold" for="textNetAmount">
+                                        Net Amount : <span class="text-danger">*</span>
+                                    </label>
+                                    <div class="col-9">
+                                        <input class="form-control" data-bs-title="Please Enter Net Amount" data-bs-toggle="tooltip"
+                                               id="textNetAmount"
+                                               onkeyup="textFeildValidator(textNetAmount,'^[1-9][0-9][0-7]{.}[0.9]{2}$' , 'ingredientrn' , 'net_amount');" placeholder="Enter Net Amount" required
+                                               type="text">
+                                    </div>
+                                </div>
+
+                                <!-- Note -->
+                                <!--                                <div class="row mt-1">-->
+                                <!--                                    <label for="textNote" class="col-3 col-form-label fw-bold">-->
+                                <!--                                        Note : <span class="text-danger">(optional)</span>-->
+                                <!--                                    </label>-->
+                                <!--                                    <div class="col-9">-->
+                                <!--                                <textarea id="textNote" class="form-control"-->
+                                <!--                                          onkeyup="textFeildValidator(textNote, '^.*$' , 'ingredientrn' , 'note')"-->
+                                <!--                                          placeholder="Enter Note Here"></textarea> </div>-->
+                                <!--                                </div>-->
+
+                                <!-- IRN Status -->
+                                <div class="row mt-1">
+                                    <label class="col-3 col-form-label fw-bold" for="selectIngredientRNStatus">
+                                        IRN Status : <span class="text-danger">*</span>
+                                    </label>
+                                    <div class="col-9">
+                                        <select class="form-select" id="selectIngredientRNStatus"
+                                                onchange="selectDFeildValidator(selectIngredientRNStatus, '' , 'ingredientrn' , 'ingredientreceivenote_status_id')">
+                                            <option disabled value="">Select Status</option>
+                                            <option selected value="received">Received</option>
+                                            <option value="rejected">Rejected</option>
+                                            <option value="deleted">Deleted</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                            </form>
+                        </div>
+
+                        <!--                        inner form-->
+                        <div class="col-6">
+
+
+                            <!-- Ingredient started-->
+                            <div class="row mt-1">
+                                <label class="col-4 form-label fw-bold" for="selectIngredient">
+                                    Ingredient:
+                                    <span class="text-danger">*</span>
+                                </label>
+
+                                <div class="col-8">
+                                    <select class="form-select" id="selectIngredient" onchange="selectDFeildValidator(this, '', 'irningredient',
+                                                                        'ingredient_id', 'oldirningredient'); checkAvailability()"
+                                            required></select>
+                                </div>
+                            </div>
+
+                            <!-- Ingredient started-->
+                            <!--                                <div class="row mt-1">-->
+                            <!--                                    <label class="col-4 form-label fw-bold">-->
+                            <!--                                        Ingredient:-->
+                            <!--                                        <span class="text-danger">*</span>-->
+                            <!--                                    </label>-->
+                            <!--                                    <div class="col-8">-->
+                            <!--                                        <input class="form-control"-->
+                            <!--                                               onkeyup="dataListValidator(textIngName, 'ingredients' , 'irningredient',-->
+                            <!--                                               'ingredient_id', 'oldirningredient' , 'code', 'name')"-->
+                            <!--                                               id="textIngName" list="dataListIng"-->
+                            <!--                                               placeholder="Select Ingredient"-->
+                            <!--                                               type="text" required>-->
+                            <!--                                        <datalist id="dataListIng">-->
+
+                            <!--                                        </datalist>-->
+                            <!--                                    </div>-->
+                            <!--                                </div>-->
+
+                            <!-- Unit Price -->
+                            <div class="row mt-1">
+                                <label class="col-4 form-label fw-bold" for="textUnitPrice">
+                                    Unit Price(Rs.):
+                                    <span class="text-danger">*</span>
+                                </label>
+
+                                <div class="col-8">
+                                    <input class="form-control" id="textUnitPrice" onkeyup="textFeildValidator(this, '^[1-9][0-9][0-7]{.}[0.9]{2}$' ,
+                                        'irningredient', 'unit_price', 'oldirningredient'); calculateLinePrice()"
+                                           placeholder="Enter Unit Price" required
+                                           type="text">
+                                </div>
+                            </div>
+
+                            <!-- Quantity -->
+                            <div class="row mt-1">
+                                <label class="col-4 form-label fw-bold" for="textquantity">
+                                    Quantity:
+                                    <span class="text-danger">*</span>
+                                </label>
+                                <div class="col-8">
+                                    <input class="form-select" id="textquantity"
+                                           onkeyup="textFeildValidator(this, '^[1-9][0-9]{0,3}$' , 'irningredient', 'quantity', 'oldirningredient'); calculateLinePrice()"
+                                           placeholder="Quantity" required
+                                           type="text">
+                                </div>
+                            </div>
+
+                            <!-- Line Price -->
+                            <div class="row mt-1">
+                                <label class="col-4 form-label fw-bold" for="textLinePrice">
+                                    Line Price(Rs.):
+                                    <span class="text-danger">*</span>
+                                </label>
+                                <div class="col-8">
+                                    <input class="form-control" id="textLinePrice" onkeyup="textFeildValidator(this,'^[1-9][0-9][0-7]{.}[0.9]{2}$' ,
+                                        'irningredient', 'line_price', 'oldirningredient')"
+                                           placeholder="Enter Line Price" required
+                                           type="text">
+                                </div>
+                            </div>
+
+                            <div class="row mt-2">
+                                <div class="col-12">
+                                    <button class="btn fw-bold btn-clear" type="reset">
+                                        <!--                                            <i class="fa-solid fa-recycle"></i>-->
+                                        Clear
+                                    </button>
+                                    <!--                                        <button id="buttonInnerUpdate" style="pointer-events: all;"-->
+                                    <!--                                                type="button" class="btn ms-1 me-2 fw-bold btn-update"-->
+                                    <!--                                                onclick="buttonInnerIngUpdate()">-->
+                                    <!--&lt;!&ndash;                                            <i class="fa-solid fa-gears"></i>&ndash;&gt;-->
+                                    <!--                                            Update-->
+                                    <!--                                        </button>-->
+                                    <button class="btn fw-bold btn-add" id="buttonInnerSubmit"
+                                            onclick="buttonInnerIngAdd()" style="pointer-events: all;"
+                                            type="button">
+                                        <!--                                            <i class="fa-solid fa-square-plus"></i>-->
+                                        Add
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!--                           inner table-->
+                            <table id="tablePOrderIng">
+                                <thead>
+                                <tr>
+                                    <th>#</th> <!-- No, #, Index -->
+                                    <th>Ingredient Name</th>
+                                    <th>Unit Price</th>
+                                    <th>Quantity</th>
+                                    <th>Line Price</th>
+                                    <th>Modify</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+
+                                </tbody>
+                            </table>
+
+                        </div>
+                    </div>
+                    <!-- Buttons -->
+                    <div class="row mt-1">
+                        <div class="col-4 text-start"></div>
+                        <div class="col-12 text-center">
+                            <button class="btn fw-bold btn-clear" type="reset">
+                                <i class="fa-solid fa-recycle"></i>
+                                Clear
+                            </button>
+                            <!--                            <button id="buttonUpdate" type="submit" class="btn ms-1 me-2 fw-bold btn-update"-->
+                            <!--                                    onclick="buttonIngredientRNUpdate()">-->
+                            <!--                                <i class="fa-solid fa-gears"></i>-->
+                            <!--                                Update-->
+                            <!--                            </button>-->
+                            <button class="btn fw-bold btn-add" id="buttonAdd" onclick="buttonIngredientRNAdd()"
+                                    type="submit">
+                                <i class="fa-solid fa-square-plus"></i>
+                                Add
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

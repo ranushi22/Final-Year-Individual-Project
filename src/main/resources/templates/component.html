@@ -1,0 +1,101 @@
+<!-- header -->
+<head th:fragment="headerFragment">
+    <title th:text="${title}"></title>
+    <link href="resources/images/HOC56.png" rel="icon">
+
+    <!--Link bootstrap css-->
+    <link href="resources/bootstrap-5.3.2/css/bootstrap.min.css" rel="stylesheet">
+
+    <!--Link bootstrap js file-->
+    <script src="resources/bootstrap-5.3.2/js/bootstrap.bundle.min.js"></script>
+
+    <!--Link font awesome css-->
+    <link href="resources/fontawesome-free-6.4.2/fontawesome-free-6.4.2-web/css/all.min.css" rel="stylesheet">
+
+    <!-- link jquery -->
+    <script src="resources/js/jquery.js"></script>
+
+    <!-- link datatable css file -->
+    <link href="resources/datatables-1.13.6/css/jquery.dataTables.css" rel="stylesheet">
+
+    <!-- link datatable js file -->
+    <script src="resources/datatables-1.13.6/js/jquery.dataTables.js"></script>
+
+    <!--Link employee css-->
+    <link href="resources/css/employee.css" rel="stylesheet">
+
+    <!--Link employee css-->
+    <link href="resources/css/login.css" rel="stylesheet">
+
+    <!--Button css-->
+    <link href="resources/css/button.css" rel="stylesheet">
+
+    <!--validation css-->
+    <link href="resources/css/validation.css" rel="stylesheet">
+
+
+    <!-- link employee js file -->
+    <!-- <script src="employeeNew.js"></script> -->
+
+    <!-- link validation js file -->
+    <script src="resources/js/validation.js"></script>
+
+    <!-- link table function js file -->
+    <script src="resources/js/tablefunction.js"></script>
+
+    <!-- link common js file -->
+    <script src="resources/js/common.js"></script>
+
+
+</head>
+
+
+<!-- top nav bar -->
+<nav class="navbar navbar-expand-lg" style="background-color: rgba(0,0,0,0.76);" th:fragment="navbarFragment">
+    <div class="container-fluid">
+        <!--        <button class="btn btn-danger btn-lg"><i class="fa-solid fa-bars"></i></button>-->
+        <a class="navbar-brand" style="font-weight: 700; font-size: 30px; color: gold">House of cakes</a>
+        <button aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"
+                class="navbar-toggler" data-bs-target="#navbarSupportedContent" data-bs-toggle="collapse"
+                type="button">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <!--                <li class="nav-item">-->
+                <!--                    <a class="nav-link active" aria-current="page" href="#">Home</a>-->
+                <!--                </li>-->
+                <li class="nav-item">
+                    <a class="nav-link" href="/dashboard" style="color: gold">Dashboard</a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a aria-expanded="false" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#"
+                       id="navbarDropdown" role="button" style="color: gold">
+                        Administrator
+                    </a>
+                    <ul aria-labelledby="navbarDropdown" class="dropdown-menu">
+                        <li><a class="dropdown-item" href="/employee">Manage Employee</a></li>
+                        <li><a class="dropdown-item" href="/user">Manage User</a></li>
+                        <li><a class="dropdown-item" href="/privilege">Manage Privilege</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a aria-disabled="true" class="nav-link disabled" href="#" tabindex="-1"></a>
+                </li>
+            </ul>
+            <form class="d-flex" role="search">
+                <div class="row" style="color: gold">
+                    <span th:text="${loggeduser}"> </span>
+                    <div class="row mt-2">
+                        <span th:text="${loggeduserrole}"> </span></div>
+                </div>
+                <a class="ms-2" onclick="
+                let userConfirm = confirm('Are you sure to sign out...?');
+                if (userConfirm) {
+                    window.location.replace('/logout');
+                }
+                    "><i aria-hidden="true" class="fa fa-power-off fa-2x mt-1 text-warning"></i></a>
+            </form>
+        </div>
+    </div>
+</nav>

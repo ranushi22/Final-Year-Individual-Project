@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head th:replace=" ~{component :: headerFragment}">
+
+</head>
+
+<head>
+
+    <script src="resources/chart/chart.min.js"></script>
+
+    <!-- link employee js file -->
+    <script src="resources/controllerjs/reportporderingcount.js"></script>
+
+</head>
+
+<body>
+
+<!-- top nav bar -->
+<nav th:replace="~{component :: navbarFragment}"></nav>
+
+<div class="container-fluid mt-1">
+
+    <div class="row p-3">
+        <div class="col-12 text-center title-div">
+            <h2 class="h2">
+                <i class="fa-solid fa-user-tie"></i>
+                Purchase Order Report
+            </h2>
+        </div>
+    </div>
+    <!--Title area end-->
+
+    <div class="row mt-2">
+        <div class="col-2"></div>
+        <div class="col-8">
+
+            <div class="row">
+                <div class="col-4">
+                    <input class="form-control" id="dteStartDate" required type="date">
+                </div>
+                <div class="col-4">
+                    <input class="form-control" id="dteEndDate" required type="date">
+                </div>
+                <div class="col-4">
+                    <button class="btn btn-primary" onclick="generateReport()" type="button">
+                        Generate
+                    </button>
+                    <button class="btn btn-primary" onclick="printChart()" type="button">
+                        Print
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="col-2"></div>
+    </div>
+
+    <div class="row mt-2">
+
+        <!--Table area start-->
+        <div class="col-1"></div>
+
+        <div class="col-5">
+            <div class="card table-area p-2">
+
+                <table class="table table-warning" id="tablePorderIngReport">
+                    <thead class="table-secondary">
+                    <tr>
+                        <th>#</th> <!-- # , Index , No -->
+                        <th>Ingredient Name</th>
+                        <th>Quantity</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+
+
+                    </tbody>
+                </table>
+
+            </div>
+
+        </div>
+
+        <!--Chart area start-->
+        <div class="col-5">
+            <div class="row mt-2">
+                <div class="col-1"></div>
+                <div class="col-10 ">
+                    <div style="background-color: white">
+
+                        <div>
+                            <canvas id="myChart"></canvas>
+                        </div>
+
+                    </div>
+
+                </div>
+                <!--        <div class="col-1"></div>-->
+            </div>
+
+
+            <!--Chart area end-->
+        </div>
+
+        <div class="col-1"></div>
+    </div>
+
+</div>
+<img id="viewChart" style="display: none; width: 150px; height: 100px;">
+
+</div>
+
+</body>
+
+</html>

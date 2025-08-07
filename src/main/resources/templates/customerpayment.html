@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head th:replace=" ~{component :: headerFragment}">
+
+</head>
+
+<head>
+    <!-- link employee js file -->
+    <script src="resources/controllerjs/customerpayment.js"></script>
+</head>
+
+<body>
+
+<!-- top nav bar -->
+<nav th:replace="~{component :: navbarFragment}"></nav>
+
+<div class="container-fluid mt-1">
+
+    <!-- Title area start -->
+    <div class="row p-3">
+        <div class="col-12 text-center title-div">
+            <h2 class="h2">
+                <i class="fa-solid fa-file-invoice"></i>
+                Customer Payment Management
+            </h2>
+        </div>
+    </div>
+    <!--Title area end-->
+    <div class="row mt-2">
+        <div class="col-9"></div>
+
+        <div class="col-3">
+            <button class="btn btn-warning" data-bs-target="#modalCPaymentAddForm" data-bs-toggle="modal"
+                    type="button">Add Customer Payment
+            </button>
+        </div>
+    </div>
+
+    <div class="row mt-2">
+
+        <!-- Table area start -->
+        <div class="col-12">
+            <div class="row mt-2">
+                <div class="col-1"></div>
+                <div class="col-10">
+                    <div class="card table-area p-2">
+                        <table class="table table-warning" id="tableCPayment">
+                            <thead class="table-secondary">
+                            <tr>
+                                <th>#</th>
+                                <th>Code</th>
+                                <th>Customer Order</th>
+                                <th>Paid Method</th>
+                                <th>Total Amount</th>
+                                <th>Payment Status</th>
+                                <th>Modify</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="col-1"></div>
+            </div>
+        </div>
+        <!-- Table area end -->
+    </div>
+
+    <!-- Customer add modal -->
+    <div class="modal" data-bs-backdrop="static" data-bs-keyboard="false" id="modalCPaymentAddForm">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Customer Payment</h2>
+                    <button class="btn btn-close" data-bs-dismiss="modal" onclick="refreshCPaymentForm(); formCPayment.reset();"
+                            type="button"></button>
+                </div>
+                <div class="modal-body">
+
+                    <!-- Form area start -->
+                    <form id="formCPayment" onsubmit="return false">
+                        <!-- * required mark -->
+                        <div class="row">
+                            <div class="col-12 text-end">
+                                <span class="fw-bold"><span class="text-danger">*</span>Required</span>
+                            </div>
+                        </div>
+
+                        <!-- Customer order code -->
+                        <div class="row mt-1">
+                            <label class="col-3 col-form-label fw-bold" for="selectCustomerOrder">
+                                Customer Order : <span class="text-danger">*</span>
+                            </label>
+                            <div class="col-9">
+                                <select class="form-select" id="selectCustomerOrder" onchange="selectDFeildValidator(this, '' , 'cpayment' , 'customer_order_id');
+                                        generateTotalAmount()"
+                                        required>
+                                </select>
+                            </div>
+                        </div>
+
+
+                        <!-- Total Amount -->
+                        <div class="row mt-1">
+                            <label class="col-3 col-form-label fw-bold" for="textTotalAmount">
+                                Total Amount : <span class="text-danger">*</span>
+                            </label>
+                            <div class="col-9">
+                                <input class="form-control" id="textTotalAmount" onkeyup="textFeildValidator(this, '^[1-9][0-9]{0,3}$' , 'cpayment' , 'total_amount'); calculateBalanceAmount(); generatePaidAmount;" placeholder="Enter Total Amount"
+                                       required
+                                       type="text">
+                            </div>
+                        </div>
+
+                        <!-- Paid Method -->
+                        <div class="row mt-1">
+                            <label class="col-3 col-form-label fw-bold" for="selectPaidMethod">
+                                Paid Method : <span class="text-danger">*</span>
+                            </label>
+                            <div class="col-9">
+                                <select class="form-select" id="selectPaidMethod" onchange="selectFeildValidator(selectPaidMethod, '' , 'cpayment' , 'paid_method')"
+                                        required>
+                                    <option disabled selected value="">Select Paid Method</option>
+                                    <option value="Physical">Cash</option>
+                                    <option value="Physical">Card</option>
+                                    <option value="Online">Tansfer</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Paid Amount -->
+                        <div class="row mt-1">
+                            <label class="col-3 col-form-label fw-bold" for="textPaidAmount">
+                                Paid Amount : <span class="text-danger">*</span>
+                            </label>
+                            <div class="col-9">
+                                <input class="form-control" id="textPaidAmount" onkeyup="textFeildValidator(textPaidAmount, '^[1-9][0-9]{0,5}$' , 'cpayment' , 'paid_amount'); calculateBalanceAmount()" placeholder="Enter Paid Amount"
+                                       required
+                                       type="text">
+                            </div>
+                        </div>
+
+                        <!-- Balance Amount -->
+                        <div class="row mt-1">
+                            <label class="col-3 col-form-label fw-bold" for="textBalanceAmount">
+                                Balance Amount : <span class="text-danger">*</span>
+                            </label>
+                            <div class="col-9">
+                                <input class="form-control" id="textBalanceAmount" onkeyup="textFeildValidator(textBalanceAmount, '^[0-9][0-9]{0,3}$' , 'cpayment' , 'balance_amount')" placeholder="Enter Balance Amount"
+                                       required
+                                       type="text">
+                            </div>
+                        </div>
+
+                        <!-- Customer Payment Status -->
+                        <div class="row mt-1">
+                            <label class="col-3 col-form-label fw-bold" for="selectCPaymentStatus">
+                                Customer Payment Status : <span class="text-danger">*</span>
+                            </label>
+                            <div class="col-9">
+                                <select class="form-select" id="selectCPaymentStatus"
+                                        onchange="selectDFeildValidator(selectCPaymentStatus, '' , 'cpayment' , 'customerpayment_status_id')">
+                                    <option disabled value="">Select Status</option>
+                                    <!--                                    <option value="completed" selected>Completed</option>-->
+                                    <!--                                    <option value="not-completed">Not-completed</option>-->
+                                    <!--                                    <option value="not-completed">Deleted</option>-->
+                                </select>
+                            </div>
+                        </div>
+
+
+                        <!-- Buttons -->
+                        <div class="row mt-1">
+                            <div class="col-4 text-start"></div>
+                            <div class="col-12 text-center">
+                                <button class="btn fw-bold btn-clear" type="reset">
+                                    <i class="fa-solid fa-recycle"></i>
+                                    Clear
+                                </button>
+                                <!--                                <button type="submit" class="btn ms-1 me-2 fw-bold btn-update"-->
+                                <!--                                    id="buttonUpdateCpay" onclick="buttonCPaymentUpdate()">-->
+                                <!--                                    <i class="fa-solid fa-gears"></i>-->
+                                <!--                                    Update-->
+                                <!--                                </button>-->
+                                <button class="btn fw-bold btn-add" id="buttonAddCpay"
+                                        onclick="buttonCPaymentAdd()" type="submit">
+                                    <i class="fa-solid fa-square-plus"></i>
+                                    Add
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--print table-->
+<div class="modal" id="modalPrintCpayment">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>View Customer Payment Details</h2>
+                <button class="btn btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <table class="table" id="printCPaymentTable">
+                    <tr>
+                        <th>Code</th>
+                        <td id="tdCode"></td>
+                    </tr>
+                    <tr>
+                        <th>Customer Order</th>
+                        <td id="tdCorder"></td>
+                    </tr>
+                    <tr>
+                        <th>Paid Method</th>
+                        <td id="tdPmethod"></td>
+                    </tr>
+                    <tr>
+                        <th>Total Amount</th>
+                        <td id="tdTotal"></td>
+                    </tr>
+                    <tr>
+                        <th>Paid Amount</th>
+                        <td id="tdPaid"></td>
+                    </tr>
+                    <tr>
+                        <th>Balance Amount</th>
+                        <td id="tdBalance"></td>
+                    </tr>
+                    <tr>
+                        <th>Status</th>
+                        <th id="tdStatus"></th>
+                    </tr>
+                </table>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-info" onclick="printCPaymentTableButton()">Print</button>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+
+</html>

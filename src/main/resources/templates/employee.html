@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head th:replace=" ~{component :: headerFragment}">
+
+    <script src="../static/resources/controllerjs/porder.js"></script>
+</head>
+
+<head>
+    <!-- link employee js file -->
+    <script src="resources/controllerjs/employee.js"></script>
+</head>
+
+<body>
+
+<!-- top nav bar -->
+<nav th:replace="~{component :: navbarFragment}"></nav>
+
+<!-- side nav bar-->
+<!--<nav th:replace="~{component :: sidebarFragment}"></nav>-->
+
+<div class="container-fluid mt-1">
+
+    <div class="row p-3">
+        <div class="col-12 text-center title-div">
+            <h2 class="h2">
+                <i class="fa-solid fa-users"></i>
+                Employee Management
+            </h2>
+        </div>
+    </div>
+    <!--Title area end-->
+
+    <div class="row mt-2">
+        <div class="col-1"></div>
+        <div class="col-8">
+            <button class="btn btn-info" onclick="printEmployeeFullTable()">Print Employee Table</button>
+        </div>
+
+        <div class="col-3">
+            <button class="btn btn-warning" data-bs-target="#modalEmployeeAddForm" data-bs-toggle="modal"
+                    type="button"> Add New Employee
+            </button>
+        </div>
+    </div>
+
+    <div class="row mt-2">
+
+        <!--Table area start-->
+        <div class="col-12">
+            <div class="row mt-2">
+                <div class="col-1"></div>
+                <div class="col-10 ">
+                    <div class="card table-area p-2">
+
+                        <table class="table table-warning table-hover" id="tableEmployee">
+                            <thead class="table-secondary">
+                            <tr>
+                                <th>#</th> <!-- # , Index , No -->
+                                <th>EmpNo</th>
+                                <th>Full Name</th>
+                                <th>NIC</th>
+                                <th>Mobile</th>
+                                <th>Email</th>
+                                <th>Status</th>
+                                <th class="modify-button">Modify</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+
+
+                            </tbody>
+                        </table>
+
+                    </div>
+
+                </div>
+                <div class="col-1"></div>
+            </div>
+        </div>
+
+        <!--Table area end-->
+    </div>
+
+    <!-- Employee add modal -->
+    <div class="modal" data-bs-backdrop="static" data-bs-keyboard="false" id="modalEmployeeAddForm">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Employee</h2>
+                    <button class="btn btn-close" data-bs-dismiss="modal"
+                            onclick="refreshEmployeeForm(); formEmployee.reset();"
+                            type="button"></button>
+                </div>
+                <div class="modal-body">
+
+                    <!-- Form area start-->
+                    <form id="formEmployee" onsubmit="return false">
+                        <!--* required mark-->
+                        <div class="row">
+                            <div class="col-12 text-end">
+                                <span class="fw-bold"><span class="text-danger">*</span>Required</span>
+                            </div>
+                        </div>
+
+
+                        <!--employee full name start-->
+                        <div class="row mt-1">
+                            <label class="col-3 col-form-label fw-bold" for="textFullName">
+                                Full Name : <span class="text-danger">*</span>
+                            </label>
+                            <div class="col-9">
+                                <input class="form-control" data-bs-title="Please Enter Valid Full Name"
+                                       data-bs-toggle="tooltip"
+                                       id="textFullName" onkeyup="//employee.fullName = this.value;
+                                        textFeildValidator(textFullName, '^([A-Z][a-z]{3,20}[\\s])+([A-Z][a-z]{3,20}){1}$', 'employee' , 'fullname', 'oldemployee');   // textfullname kiynana element eke value eka me pattern ekata thiyanwa nam valid value ekak employee object eke mobile property ekata set karanna
+                                        genarateCallingNameValues()"
+                                       placeholder="Enter Full Name" required type="text">
+                            </div>
+                        </div>
+
+                        <!-- calling Name -->
+                        <div class="row mt-1">
+                            <div class="col-3">
+                                <label class="form-label fw-bold" for="textCallingName">
+                                    Calling Name : <span class="text-danger">*</span>
+                                </label>
+                                <input class="form-select" id="textCallingName" list="callingnames"
+                                       onkeyup="textCallingNameValidator(this)"
+                                       placeholder="Enter Calling Name"
+                                       required type="text">
+                                <datalist id="callingnames">
+                                </datalist>
+                            </div>
+
+                            <!--NIC Gender dob-->
+                            <div class="col-3">
+                                <label class="form-label fw-bold" for="textNIC">
+                                    NIC : <span class="text-danger">*</span>
+                                </label>
+                                <input class="form-control" data-bs-placement="bottom" data-bs-title="Ex: 996748266V"
+                                       data-bs-toggle="tooltip"
+                                       id="textNIC"
+                                       onkeyup="textFeildValidator(textNIC, '^(([0-9]{9}[VvXxSs])|([0-9]{12}))$', 'employee' , 'nic', 'oldemployee'); generateGenderDOB(this) "
+                                       placeholder="Enter Nic"
+                                       required
+                                       type="text">
+
+                            </div>
+                            <div class="col-3 form-check">
+                                <div class="row">
+                                    <label class="form-label fw-bold">
+                                        Gender : <span class="text-danger">*</span>
+                                    </label>
+                                </div>
+
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" id="radioGenderMale" name="gender"
+                                           onchange="radioValidator(this, '' , 'employee' , 'gender', 'oldemployee')"
+                                           type="radio"
+                                           value="Male">
+                                    <label class="form-check-label fw-bold" for="radioGenderMale">Male</label>
+                                </div>
+
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" id="radioGenderFemale" name="gender"
+                                           onchange="radioValidator(this, '' , 'employee' , 'gender', 'oldemployee')"
+                                           type="radio"
+                                           value="Female">
+                                    <label class="form-check-label fw-bold" for="radioGenderFemale">Female</label>
+                                </div>
+
+                                <!-- <div class="form-check form-check-inline">
+                                    <input type="checkbox" class="form-check-input"
+                                        onchange="checkboxValidator(checkboxActive, '' , 'employee' , 'active',
+                                        true, false, labelCBActive, 'Active', 'In-Active' )"
+                                        id="checkboxActive">
+                                    <label for="checkboxActive" id="labelCBActive" class="form-check-label fw-bold">
+                                     In-Active</label>
+                                </div> -->
+
+                            </div>
+
+                            <div class="col-3">
+                                <label class="form-label fw-bold" for="dateDOB">
+                                    Date of Birth : <span class="text-danger">*</span>
+                                </label>
+                                <input class="form-control" id="dateDOB"
+                                       onchange="dateFeildValidator(this, '' , 'employee' , 'dateofbirth', 'oldemployee'); generateAge(this) "
+                                       type="date">
+                            </div>
+                        </div>
+
+                        <!--Mobile / land / email-->
+                        <div class="row mt-2">
+                            <div class="col-4">
+                                <label class="form-label fw-bold" for="textMobile">
+                                    Mobile No : <span class="text-danger">*</span>
+                                </label>
+                                <div class="input-group">
+                                        <span class="input-group-text">
+                                            <i class="fa-solid fa-mobile-retro"></i>
+                                        </span>
+                                    <input class="form-control" id="textMobile"
+                                           onkeyup="textFeildValidator(textMobile, '^[0][7][012345678][0-9]{7}$' , 'employee' , 'mobile', 'oldemployee');"
+                                           placeholder="Enter Mobile No"
+                                           required
+                                           type="text">
+                                </div>
+
+                            </div>
+
+                            <div class="col-4">
+                                <label class="form-label fw-bold" for="textLandNo">
+                                    Land No : <span class="text-danger">(optional)</span>
+                                </label>
+                                <div class="input-group">
+                                        <span class="input-group-text">
+                                            <i class="fa-solid fa-tty"></i>
+                                        </span>
+                                    <input class="form-control" id="textLandNo"
+                                           onkeyup="textFeildValidator(textLandNo, '^[0][0123456789][0-9]{8}$' , 'employee' , 'landno', 'oldemployee');"
+                                           placeholder="Enter Land No"
+                                           type="tel">
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <label class="form-label fw-bold" for="textEmail">
+                                    Email : <span class="text-danger">*</span>
+                                </label>
+
+                                <div class="input-group">
+                                        <span class="input-group-text">
+                                            <i class="fa-solid fa-envelope"></i>
+                                        </span>
+
+                                    <input class="form-control" id="textEmail"
+                                           onkeyup="textFeildValidator(textEmail, '^[A-Za-z0-9,.]{6,20}[@][a-z]{3,10}[.][a-z]{2,3}$' , 'employee' , 'email', 'oldemployee')"
+                                           placeholder="Enter Email Address" required
+                                           type="email">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!--Address / Note-->
+                        <div class="row mt-2">
+                            <div class="col-6">
+                                <div class="form-floating">
+                                        <textarea class="form-control" id="textAddress"
+                                                  onkeyup="textFeildValidator(textAddress, '^.*$' , 'employee' , 'address', 'oldemployee')"
+                                                  placeholder="Enter Address Here"
+                                                  required></textarea>
+                                    <label class="form-label fw-bold" for="textAddress">
+                                        Address : <span class="text-danger">*</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-floating">
+                                        <textarea class="form-control" id="textNote"
+                                                  onkeyup="textFeildValidator(textNote, '^.*$' , 'employee' , 'note', 'oldemployee')"
+                                                  placeholder="Enter Note Here"></textarea>
+                                    <label class="form-label fw-bold" for="textNote">
+                                        Note : <span class="text-danger">(optional)</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Designation / Civilstatus / Employee Status-->
+                        <div class="row mt-2">
+                            <div class="col-4">
+                                <label class="form-label fw-bold" for="selectDesignation">
+                                    Designation : <span class="text-danger">*</span>
+                                </label>
+                                <select class="form-select" id="selectDesignation"
+                                        onchange="selectDFeildValidator(selectDesignation, '' , 'employee' , 'designation_id', 'oldemployee')">
+                                    <option disabled selected value="">Select Designation</option>
+                                    <option value="Manager">Manager</option>
+                                    <option value="Cashier">Cashier</option>
+                                </select>
+                            </div>
+                            <div class="col-4">
+                                <label class="form-label fw-bold" for="selectCivilStatus">
+                                    Civil Status : <span class="text-danger">*</span>
+                                </label>
+                                <select class="form-select" id="selectCivilStatus"
+                                        onchange="selectFeildValidator(selectCivilStatus, '' , 'employee' , 'civilstatus', 'oldemployee')"
+                                        required>
+                                    <option disabled selected value="">Select Civil Status</option>
+                                    <option value="Single">Single</option>
+                                    <option value="Married">Married</option>
+                                </select>
+                            </div>
+                            <div class="col-4">
+                                <label class="form-label fw-bold" for="selectEmployeeStatus">
+                                    Employee Status : <span class="text-danger">*</span>
+                                </label>
+                                <select class="form-select" id="selectEmployeeStatus"
+                                        onchange="selectDFeildValidator(selectEmployeeStatus, '' , 'employee' , 'employeestatus_id', 'oldemployee')">
+                                    <option disabled value="">Select Status</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!--Buttons-->
+                        <div class="row mt-2">
+                            <div class="col-4 text-start"></div>
+                            <div class="col-12 text-center">
+                                <button class="btn fw-bold btn-clear" type="reset">
+                                    <i class="fa-solid fa-recycle"></i>
+                                    Clear
+                                </button>
+                                <button class="btn ms-1 me-2 fw-bold btn-update" id="buttonUpdateEmployee"
+                                        onclick="buttonEmployeeUpdate()"
+                                        style="pointer-events: all;" type="submit">
+                                    <i class="fa-solid fa-gears"></i>
+                                    Update
+                                </button>
+                                <button class="btn fw-bold btn-add" id="buttonAddEmployee" onclick="buttonEmployeeAdd()"
+                                        style="pointer-events: all;" type="submit">
+                                    <i class="fa-solid fa-square-plus"></i>
+                                    Add
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                    <!--Form area end-->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--option 1-->
+<!--<table id="printEmployeeTable" style="display: none" class="table">-->
+<!--    <tr>-->
+<!--        <th>FullName</th>-->
+<!--        <td id="tdFullname"></td>-->
+<!--    </tr>-->
+<!--    <tr>-->
+<!--        <th>Calling Name</th>-->
+<!--        <td id="tdCallingname"></td>-->
+<!--    </tr>-->
+<!--    <tr>-->
+<!--        <th>NIC</th>-->
+<!--        <td id="tdNic"></td>-->
+<!--    </tr>-->
+<!--    <tr>-->
+<!--        <th>Status</th>-->
+<!--        <td id="tdStatus"></td>-->
+<!--    </tr>-->
+<!--</table>-->
+
+<!--option 2-->
+<!--print table-->
+<div class="modal" id="modalPrintEmployee">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>View Employee Details</h2>
+                <button class="btn btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <table class="table" id="printEmployeeTable">
+                    <tr>
+                        <th>EmpNo</th>
+                        <td id="tdNum"></td>
+                    </tr>
+                    <tr>
+                        <th>FullName</th>
+                        <td id="tdFullname"></td>
+                    </tr>
+                    <tr>
+                        <th>Calling Name</th>
+                        <td id="tdCallingname"></td>
+                    </tr>
+                    <tr>
+                        <th>NIC</th>
+                        <td id="tdNic"></td>
+                    </tr>
+                    <tr>
+                        <th>Gender</th>
+                        <td id="tdGender"></td>
+                    </tr>
+                    <tr>
+                        <th>DOB</th>
+                        <td id="tdDob"></td>
+                    </tr>
+                    <tr>
+                        <th>Mobile</th>
+                        <td id="tdMobile"></td>
+                    </tr>
+                    <tr>
+                        <th>Land No</th>
+                        <td id="tdLand"></td>
+                    </tr>
+                    <tr>
+                        <th>Email</th>
+                        <td id="tdEmail"></td>
+                    </tr>
+                    <tr>
+                        <th>Address</th>
+                        <td id="tdAddress"></td>
+                    </tr>
+                    <tr>
+                        <th>Designation</th>
+                        <td id="tdDesignation"></td>
+                    </tr>
+                    <tr>
+                        <th>Civil Status</th>
+                        <td id="tdCivilStatus"></td>
+                    </tr>
+                    <tr>
+                        <th>Status</th>
+                        <td id="tdStatus"></td>
+                    </tr>
+                </table>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-info" onclick="printEmployeeTableButton()">Print</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+
+</html>
